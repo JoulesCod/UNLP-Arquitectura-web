@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plan de Estudios VI // Arquitectura UNLP</title>
-    <meta name="description" content="Plan de estudios interactivo Plan VI, correlativas y calculadora de promedio para Arquitectura (FAU - UNLP).">
+    <title>Arquitectura UNLP • Plan de Estudios VI</title>
+    <meta name="description" content="Plan de estudios interactivo Plan VI y calculadora de promedio para Arquitectura (FAU - UNLP).">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -13,441 +13,376 @@
             theme: {
                 extend: {
                     colors: {
-                        marbleBg: '#faf8f5',
-                        marbleCard: '#ffffff',
-                        marbleSubtle: '#f3efe8',
-                        stoneBorder: '#dfd7c8',
-                        aegeanBlue: '#1d4e73',
-                        terracotta: '#a6442c',
-                        antiqueGold: '#b5852a',
-                        oliveBronze: '#4c6444',
-                        inkDark: '#1f2421',
-                        inkMuted: '#5c615e',
+                        sandLight: '#fbf8f1',
+                        parchment: '#f4ede0',
+                        terracotta: '#b34a2f',
+                        aegean: '#1b4965',
+                        goldLeaf: '#c5922e',
+                        olive: '#556b47',
+                        charcoal: '#23201d',
+                        stoneGray: '#6e665c',
                     },
                     fontFamily: {
-                        serif: ['Cinzel', 'Georgia', 'serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    boxShadow: {
-                        'classical': '0 10px 30px -5px rgba(31, 36, 33, 0.07), 0 4px 10px -2px rgba(181, 133, 42, 0.08)',
-                        'card-hover': '0 6px 20px -4px rgba(29, 78, 115, 0.12)',
+                        display: ['Cormorant Garamond', 'Georgia', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
 
-    <!-- Google Fonts (Cinzel para estética clásica griega + Plus Jakarta Sans) & Lucide Icons -->
+    <!-- Google Fonts: Cormorant Garamond (Clásica monumental) + Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #faf8f5;
-            color: #1f2421;
+            font-family: 'Montserrat', sans-serif;
+            color: #23201d;
+            background-color: #f7f1e3;
             overflow-x: hidden;
-            /* Textura sutil de mármol claro y luz cálida mediterránea */
-            background-image: 
-                radial-gradient(circle at 15% 10%, rgba(181, 133, 42, 0.07) 0%, transparent 45%),
-                radial-gradient(circle at 85% 90%, rgba(29, 78, 115, 0.06) 0%, transparent 50%),
-                linear-gradient(rgba(181, 133, 42, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(181, 133, 42, 0.04) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-            background-attachment: fixed;
         }
 
-        /* Marco clásico doble estilo friso arquitectónico */
-        .classical-frame {
-            position: relative;
-            border: 1px solid #dfd7c8;
-        }
-        .classical-frame::after {
-            content: '';
-            position: absolute;
-            inset: 4px;
-            border: 1px solid rgba(181, 133, 42, 0.25);
-            pointer-events: none;
+        /* Tarjetas translúcidas sobre el paisaje griego */
+        .glass-marble {
+            background: rgba(255, 252, 245, 0.86);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(197, 146, 46, 0.28);
+            box-shadow: 0 12px 32px -8px rgba(35, 32, 29, 0.12);
         }
 
-        /* Estado Habilitada (Azul Egeo luminoso) */
-        .subject-unlocked {
-            border-color: #2b6cb0;
-            background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
-            box-shadow: 0 4px 14px rgba(29, 78, 115, 0.1);
+        /* Estados de materias con estética mediterránea luminosa */
+        .card-unlocked {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(27, 73, 101, 0.35);
+            border-top: 4px solid #1b4965;
+            box-shadow: 0 10px 25px -5px rgba(27, 73, 101, 0.14);
         }
 
-        /* Estados Aprobada (Paleta luminosa inspirada en frescos, mármol, terracota y bronce por año) */
-        .approved-y1 {
-            border-color: #2563eb;
-            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
-            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
-        }
-        .approved-y2 {
-            border-color: #d97706;
-            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
-            box-shadow: 0 3px 10px rgba(217, 119, 6, 0.08);
-        }
-        .approved-y3 {
-            border-color: #4d7c0f;
-            background: linear-gradient(135deg, #f7fee7 0%, #ffffff 100%);
-            box-shadow: 0 3px 10px rgba(77, 124, 15, 0.08);
-        }
-        .approved-y4 {
-            border-color: #0d9488;
-            background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
-            box-shadow: 0 3px 10px rgba(13, 148, 136, 0.08);
-        }
-        .approved-y5 {
-            border-color: #b91c1c;
-            background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
-            box-shadow: 0 3px 10px rgba(185, 28, 28, 0.08);
-        }
-        .approved-y6 {
-            border-color: #7e22ce;
-            background: linear-gradient(135deg, #faf5ff 0%, #ffffff 100%);
-            box-shadow: 0 3px 10px rgba(126, 34, 206, 0.08);
-        }
-
-        /* Estado Bloqueada (Piedra tenue) */
-        .subject-locked {
-            border-color: #e6dfd3;
-            background: #f6f3ed;
+        .card-locked {
+            background: rgba(244, 237, 224, 0.72);
+            border: 1px solid rgba(110, 102, 92, 0.2);
+            border-top: 4px solid #cbbba0;
             opacity: 0.78;
         }
 
-        /* Ocultar flechas de input number */
-        input[type=number]::-webkit-inner-spin-button, 
-        input[type=number]::-webkit-outer-spin-button { 
-            -webkit-appearance: none; 
-            margin: 0; 
-        }
-        input[type=number] {
-            -moz-appearance: textfield;
-        }
+        /* Colores de aprobación por año (Tonos frescos / cerámica / piedra) */
+        .approved-y1 { background: rgba(240, 248, 255, 0.95); border: 1px solid #93c5fd; border-top: 4px solid #1d4ed8; }
+        .approved-y2 { background: rgba(255, 251, 235, 0.95); border: 1px solid #fcd34d; border-top: 4px solid #b45309; }
+        .approved-y3 { background: rgba(247, 254, 231, 0.95); border: 1px solid #bef264; border-top: 4px solid #4d7c0f; }
+        .approved-y4 { background: rgba(240, 253, 250, 0.95); border: 1px solid #5eead4; border-top: 4px solid #0f766e; }
+        .approved-y5 { background: rgba(254, 242, 242, 0.95); border: 1px solid #fca5a5; border-top: 4px solid #b91c1c; }
+        .approved-y6 { background: rgba(250, 245, 255, 0.95); border: 1px solid #d8b4fe; border-top: 4px solid #7e22ce; }
 
-        ::-webkit-scrollbar { width: 7px; }
-        ::-webkit-scrollbar-track { background: #f3efe8; }
-        ::-webkit-scrollbar-thumb { background: #c5b69c; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #1d4e73; }
+        /* Ocultar flechas input number */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] { -moz-appearance: textfield; }
     </style>
 </head>
 
-<body class="min-h-screen flex flex-col justify-between items-center p-3 sm:p-6 lg:p-8 selection:bg-aegeanBlue selection:text-white relative">
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-terracotta selection:text-white">
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 ease-out bg-white border border-antiqueGold text-inkDark px-5 py-3 shadow-classical flex items-center space-x-3 pointer-events-none text-xs">
-        <i data-lucide="landmark" class="w-4 h-4 text-antiqueGold"></i>
-        <div>
-            <span class="text-antiqueGold font-bold font-serif">FAU // UNLP:</span> <span id="toast-message" class="font-medium">Actualizado</span>
-        </div>
+    <!-- ESCENA PANORÁMICA ESTILO GRECIA FIJA EN TODO EL FONDO -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <svg class="w-full h-full object-cover" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Cielo cálido mediterráneo -->
+                <linearGradient id="greekSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#e3eef7"/>
+                    <stop offset="48%" stop-color="#f6efe0"/>
+                    <stop offset="100%" stop-color="#f2dfc1"/>
+                </linearGradient>
+                <!-- Halo solar -->
+                <radialGradient id="sunGlow" cx="72%" cy="24%" r="42%">
+                    <stop offset="0%" stop-color="#fffdf7" stop-opacity="0.95"/>
+                    <stop offset="45%" stop-color="#fbe6b8" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#fbe6b8" stop-opacity="0"/>
+                </radialGradient>
+                <!-- Colinas lejanas -->
+                <linearGradient id="farHill" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#c9d6df" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#dfd7c5" stop-opacity="0.35"/>
+                </linearGradient>
+                <!-- Acrópolis / Roca -->
+                <linearGradient id="acropolisRock" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#dfd3be"/>
+                    <stop offset="100%" stop-color="#cbbba0"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Fondo Cielo y Sol -->
+            <rect width="1440" height="900" fill="url(#greekSky)"/>
+            <rect width="1440" height="900" fill="url(#sunGlow)"/>
+
+            <!-- Mar Egeo y montañas lejanas en el horizonte -->
+            <path d="M0 610 Q 320 555, 680 595 T 1440 570 L 1440 900 L 0 900 Z" fill="url(#farHill)"/>
+            <path d="M0 645 L 1440 645 L 1440 685 L 0 685 Z" fill="#bfd7e6" opacity="0.45"/>
+
+            <!-- Colina de la Acrópolis -->
+            <path d="M120 900 L 210 660 L 310 615 L 870 615 L 980 675 L 1140 900 Z" fill="url(#acropolisRock)" opacity="0.65"/>
+            <!-- Muralla antigua -->
+            <path d="M295 615 L 885 615 L 895 645 L 285 645 Z" fill="#cfc1a7" stroke="#b5a487" stroke-width="1.5" opacity="0.75"/>
+
+            <!-- PARTENÓN / TEMPLO GRIEGO SOBRE LA COLINA -->
+            <g transform="translate(360, 445)" opacity="0.72">
+                <!-- Escalones (Estilóbato) -->
+                <rect x="0" y="160" width="460" height="5" fill="#ede4d3" stroke="#b59e7a" stroke-width="1.2"/>
+                <rect x="-8" y="165" width="476" height="5" fill="#e5d9c3" stroke="#b59e7a" stroke-width="1.2"/>
+                <rect x="-16" y="170" width="492" height="6" fill="#dcd0b8" stroke="#b59e7a" stroke-width="1.2"/>
+
+                <!-- 8 Columnas Dóricas -->
+                <g fill="#f7f1e3" stroke="#b59e7a" stroke-width="1.3">
+                    <rect x="18" y="68" width="22" height="92"/>
+                    <rect x="74" y="68" width="22" height="92"/>
+                    <rect x="130" y="68" width="22" height="92"/>
+                    <rect x="186" y="68" width="22" height="92"/>
+                    <rect x="242" y="68" width="22" height="92"/>
+                    <rect x="298" y="68" width="22" height="92"/>
+                    <rect x="354" y="68" width="22" height="92"/>
+                    <rect x="410" y="68" width="22" height="92"/>
+                </g>
+
+                <!-- Capiteles -->
+                <g fill="#efe6d5" stroke="#b59e7a" stroke-width="1.2">
+                    <rect x="14" y="62" width="30" height="6"/>
+                    <rect x="70" y="62" width="30" height="6"/>
+                    <rect x="126" y="62" width="30" height="6"/>
+                    <rect x="182" y="62" width="30" height="6"/>
+                    <rect x="238" y="62" width="30" height="6"/>
+                    <rect x="294" y="62" width="30" height="6"/>
+                    <rect x="350" y="62" width="30" height="6"/>
+                    <rect x="406" y="62" width="30" height="6"/>
+                </g>
+
+                <!-- Arquitrabe y Friso -->
+                <rect x="6" y="48" width="448" height="14" fill="#f3ead8" stroke="#b59e7a" stroke-width="1.3"/>
+                <rect x="4" y="38" width="452" height="10" fill="#ebe0ca" stroke="#b59e7a" stroke-width="1.3"/>
+
+                <!-- Frontón Triangular -->
+                <polygon points="-6,38 230,-18 466,38" fill="#f7f1e3" stroke="#b59e7a" stroke-width="1.6"/>
+                <polygon points="24,33 230,-10 436,33" fill="#e9dec8" stroke="#b59e7a" stroke-width="1.1"/>
+            </g>
+
+            <!-- Colinas en primer plano con Cipreses y Olivos mediterráneos -->
+            <path d="M0 760 Q 420 690, 920 755 T 1440 720 L 1440 900 L 0 900 Z" fill="#d9ceb8" opacity="0.55"/>
+
+            <!-- Cipreses estilizados a la izquierda -->
+            <g fill="#7d8f69" opacity="0.48">
+                <path d="M110 820 Q 95 740 110 660 Q 125 740 110 820 Z"/>
+                <path d="M148 835 Q 135 765 148 695 Q 161 765 148 835 Z"/>
+                <path d="M1285 810 Q 1270 730 1285 650 Q 1300 730 1285 810 Z"/>
+                <path d="M1325 830 Q 1312 760 1325 690 Q 1338 760 1325 830 Z"/>
+            </g>
+
+            <!-- Columna en primer plano lateral derecho (detalle arquitectónico) -->
+            <g transform="translate(1150, 290)" opacity="0.22" stroke="#8c7654" fill="none">
+                <path d="M0 20h90M8 32c-10 0-14 7-14 14s5 14 14 14c7 0 11-4 11-9s-4-7-7-7" stroke-width="2.5"/>
+                <path d="M82 32c10 0 14 7 14 14s-5 14-14 14c-7 0-11-4-11-9s4-7 7-7" stroke-width="2.5"/>
+                <line x1="18" y1="32" x2="72" y2="32" stroke-width="2.5"/>
+                <rect x="20" y="60" width="50" height="550" stroke-width="2.2"/>
+                <line x1="32" y1="60" x2="32" y2="610" stroke-width="1.3"/>
+                <line x1="45" y1="60" x2="45" y2="610" stroke-width="1.3"/>
+                <line x1="58" y1="60" x2="58" y2="610" stroke-width="1.3"/>
+            </g>
+        </svg>
     </div>
 
-    <!-- Main Container -->
-    <main class="w-full max-w-4xl mx-auto space-y-6 my-auto z-10">
+    <!-- Notificación flotante -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 ease-out bg-white border border-goldLeaf text-charcoal px-5 py-3 rounded-full shadow-lg flex items-center space-x-2.5 pointer-events-none text-xs font-medium">
+        <i data-lucide="sparkles" class="w-4 h-4 text-goldLeaf"></i>
+        <span id="toast-message">Actualizado</span>
+    </div>
 
-        <!-- Barra Superior Clásica -->
-        <div class="flex items-center justify-between text-[11px] font-mono text-inkMuted border-b border-stoneBorder pb-2 px-1">
-            <div class="flex items-center space-x-2">
-                <span class="inline-block w-2 h-2 rounded-full bg-antiqueGold"></span>
-                <span class="text-aegeanBlue font-bold tracking-widest">FAU // UNLP</span>
-                <span class="text-stoneBorder">|</span>
-                <span>PLAN DE ESTUDIOS VI</span>
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-12 space-y-8">
+
+        <!-- ENCABEZADO MONUMENTAL CENTRADO (Completamente distinto al de Ingeniería) -->
+        <header class="text-center space-y-5 pt-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/80 border border-goldLeaf/40 text-[11px] font-semibold tracking-[0.2em] uppercase text-aegean shadow-sm">
+                <i data-lucide="landmark" class="w-3.5 h-3.5 text-goldLeaf"></i>
+                <span>Facultad de Arquitectura y Urbanismo • UNLP</span>
             </div>
-            <div class="flex items-center space-x-3 text-[11px]">
-                <span class="text-terracotta font-semibold">ARQUITECTURA</span>
-                <span class="text-stoneBorder">•</span>
-                <span>LA PLATA</span>
+
+            <div class="space-y-2">
+                <h1 class="font-display text-4xl sm:text-6xl font-bold text-charcoal tracking-tight">
+                    Arquitectura <span class="italic font-semibold text-terracotta">Plan VI</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-stoneGray max-w-xl mx-auto leading-relaxed">
+                    Cargá tus calificaciones finales (<strong class="text-charcoal">4 o más</strong>) para desbloquear correlativas y seguir tu avance académico.
+                </p>
             </div>
-        </div>
 
-        <!-- Hero Header Card con Templo Griego Clásico -->
-        <header class="relative bg-marbleCard p-6 sm:p-8 overflow-hidden shadow-classical classical-frame">
-            
-            <!-- Ilustración Vectorial de Templo Griego (Partenón / Orden Dórico) -->
-            <svg class="absolute right-0 sm:right-6 bottom-0 w-[290px] sm:w-[370px] h-auto opacity-[0.14] pointer-events-none text-aegeanBlue z-0"
-                 viewBox="0 0 360 220" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <!-- Frontón triangular clásico -->
-                <polygon points="20,75 180,15 340,75" stroke-width="2.5"/>
-                <polygon points="48,70 180,22 312,70" stroke-width="1.5"/>
-                <!-- Arquitrabe y Friso con triglifos -->
-                <rect x="28" y="75" width="304" height="14" stroke-width="2"/>
-                <rect x="32" y="89" width="296" height="10" stroke-width="1.8"/>
-                <line x1="65" y1="75" x2="65" y2="89" stroke-width="1.5"/>
-                <line x1="105" y1="75" x2="105" y2="89" stroke-width="1.5"/>
-                <line x1="145" y1="75" x2="145" y2="89" stroke-width="1.5"/>
-                <line x1="180" y1="75" x2="180" y2="89" stroke-width="1.5"/>
-                <line x1="215" y1="75" x2="215" y2="89" stroke-width="1.5"/>
-                <line x1="255" y1="75" x2="255" y2="89" stroke-width="1.5"/>
-                <line x1="295" y1="75" x2="295" y2="89" stroke-width="1.5"/>
-
-                <!-- 6 Columnas Dóricas con capiteles y estrías -->
-                <!-- Columna 1 -->
-                <rect x="42" y="99" width="26" height="6" stroke-width="1.6"/>
-                <rect x="45" y="105" width="20" height="87" stroke-width="1.8"/>
-                <line x1="51" y1="105" x2="51" y2="192" stroke-width="1"/>
-                <line x1="55" y1="105" x2="55" y2="192" stroke-width="1"/>
-                <line x1="59" y1="105" x2="59" y2="192" stroke-width="1"/>
-                <!-- Columna 2 -->
-                <rect x="92" y="99" width="26" height="6" stroke-width="1.6"/>
-                <rect x="95" y="105" width="20" height="87" stroke-width="1.8"/>
-                <line x1="101" y1="105" x2="101" y2="192" stroke-width="1"/>
-                <line x1="105" y1="105" x2="105" y2="192" stroke-width="1"/>
-                <line x1="109" y1="105" x2="109" y2="192" stroke-width="1"/>
-                <!-- Columna 3 -->
-                <rect x="142" y="99" width="26" height="6" stroke-width="1.6"/>
-                <rect x="145" y="105" width="20" height="87" stroke-width="1.8"/>
-                <line x1="151" y1="105" x2="151" y2="192" stroke-width="1"/>
-                <line x1="155" y1="105" x2="155" y2="192" stroke-width="1"/>
-                <line x1="159" y1="105" x2="159" y2="192" stroke-width="1"/>
-                <!-- Columna 4 -->
-                <rect x="192" y="99" width="26" height="6" stroke-width="1.6"/>
-                <rect x="195" y="105" width="20" height="87" stroke-width="1.8"/>
-                <line x1="201" y1="105" x2="201" y2="192" stroke-width="1"/>
-                <line x1="205" y1="105" x2="205" y2="192" stroke-width="1"/>
-                <line x1="209" y1="105" x2="209" y2="192" stroke-width="1"/>
-                <!-- Columna 5 -->
-                <rect x="242" y="99" width="26" height="6" stroke-width="1.6"/>
-                <rect x="245" y="105" width="20" height="87" stroke-width="1.8"/>
-                <line x1="251" y1="105" x2="251" y2="192" stroke-width="1"/>
-                <line x1="255" y1="105" x2="255" y2="192" stroke-width="1"/>
-                <line x1="259" y1="105" x2="259" y2="192" stroke-width="1"/>
-                <!-- Columna 6 -->
-                <rect x="292" y="99" width="26" height="6" stroke-width="1.6"/>
-                <rect x="295" y="105" width="20" height="87" stroke-width="1.8"/>
-                <line x1="301" y1="105" x2="301" y2="192" stroke-width="1"/>
-                <line x1="305" y1="105" x2="305" y2="192" stroke-width="1"/>
-                <line x1="309" y1="105" x2="309" y2="192" stroke-width="1"/>
-
-                <!-- Estilóbato / Escalones de base -->
-                <rect x="26" y="192" width="308" height="8" stroke-width="1.8"/>
-                <rect x="18" y="200" width="324" height="8" stroke-width="2"/>
-                <rect x="10" y="208" width="340" height="9" stroke-width="2.2"/>
-            </svg>
-
-            <div class="flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10 text-center md:text-left">
-                
-                <!-- Emblema con Columna Jónica -->
-                <div class="relative shrink-0">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 bg-marbleSubtle border-2 border-antiqueGold/60 p-1.5 shadow-sm flex flex-col items-center justify-center">
-                        <div class="w-full h-full border border-stoneBorder bg-white flex flex-col items-center justify-center">
-                            <!-- Ícono SVG de Capitel Jónico -->
-                            <svg class="w-8 h-8 text-antiqueGold mb-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 16h40"/>
-                                <path d="M14 22c-4 0-6 3-6 6s2 6 6 6c3 0 5-2 5-4s-2-3-3-3"/>
-                                <path d="M50 22c4 0 6 3 6 6s-2 6-6 6c-3 0-5-2-5-4s2-3 3-3"/>
-                                <line x1="19" y1="22" x2="45" y2="22"/>
-                                <line x1="22" y1="34" x2="22" y2="54"/>
-                                <line x1="32" y1="34" x2="32" y2="54"/>
-                                <line x1="42" y1="34" x2="42" y2="54"/>
-                                <path d="M16 54h32"/>
-                            </svg>
-                            <span class="font-serif text-lg font-bold text-inkDark tracking-wide leading-none">ARQ</span>
-                            <span class="font-mono text-[9px] text-aegeanBlue font-bold tracking-widest mt-1">PLAN VI</span>
-                        </div>
+            <!-- Sellos Circulares de Métricas + Botón Reiniciar -->
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-2">
+                <div class="glass-marble rounded-2xl px-6 py-3 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-aegean/10 text-aegean flex items-center justify-center">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-stoneGray">Promedio General</div>
+                        <div id="stat-gpa" class="font-display text-2xl font-bold text-aegean leading-none mt-0.5">0.00</div>
                     </div>
                 </div>
 
-                <!-- Título y Descripción -->
-                <div class="flex-1 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <div class="text-[11px] font-mono text-aegeanBlue font-semibold flex items-center justify-center sm:justify-start gap-2">
-                                <span class="bg-aegeanBlue/10 px-2.5 py-0.5 border border-aegeanBlue/20">FACULTAD DE ARQUITECTURA Y URBANISMO</span>
-                                <span class="text-stoneBorder">//</span>
-                                <span class="text-inkMuted">UNLP</span>
-                            </div>
-                            <h1 class="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-inkDark mt-2">
-                                Arquitectura — Plan VI
-                            </h1>
-                        </div>
-
-                        <div class="inline-flex items-center justify-center px-3 py-1 font-mono text-xs font-semibold bg-amber-50 text-antiqueGold border border-antiqueGold/40 self-center sm:self-start">
-                            6 Años + TFC
-                        </div>
+                <div class="glass-marble rounded-2xl px-6 py-3 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-full bg-terracotta/10 text-terracotta flex items-center justify-center">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                     </div>
-
-                    <p class="text-inkMuted text-xs sm:text-sm leading-relaxed max-w-2xl">
-                        Seguimiento interactivo de la carrera: ingresá tus notas finales (<span class="font-semibold text-inkDark">≥ 4</span>) para descubrir qué materias tenés habilitadas para cursar y calcular tu promedio general.
-                    </p>
-
-                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 font-mono text-[11px]">
-                        <span class="px-2.5 py-1 bg-marbleSubtle text-aegeanBlue border border-stoneBorder flex items-center gap-1.5 font-medium">
-                            <i data-lucide="landmark" class="w-3.5 h-3.5 text-antiqueGold"></i>
-                            Proyecto & Teoría
-                        </span>
-                        <span class="px-2.5 py-1 bg-marbleSubtle text-terracotta border border-stoneBorder flex items-center gap-1.5 font-medium">
-                            <i data-lucide="compass" class="w-3.5 h-3.5 text-terracotta"></i>
-                            Tecnología & Estructuras
-                        </span>
-                        <span class="px-2.5 py-1 bg-marbleSubtle text-oliveBronze border border-stoneBorder flex items-center gap-1.5 font-medium">
-                            <i data-lucide="scroll-text" class="w-3.5 h-3.5 text-oliveBronze"></i>
-                            Planeamiento & Historia
-                        </span>
+                    <div class="text-left">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-stoneGray">Materias Aprobadas</div>
+                        <div id="stat-passed" class="font-display text-2xl font-bold text-terracotta leading-none mt-0.5">0 / 34</div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Cenefa Griega (Meandro Clásico) inferior -->
-            <div class="w-full h-3 mt-6 opacity-35 overflow-hidden flex items-center" aria-hidden="true">
-                <svg class="w-full h-3 text-antiqueGold" preserveAspectRatio="none">
-                    <defs>
-                        <pattern id="greek-key" width="24" height="12" patternUnits="userSpaceOnUse">
-                            <path d="M0 11 H10 V3 H4 V7 H7 M10 11 H24 M14 11 V1 H24" fill="none" stroke="currentColor" stroke-width="1.4"/>
-                        </pattern>
-                    </defs>
-                    <rect width="100%" height="12" fill="url(#greek-key)"/>
-                </svg>
+                <button onclick="resetCurriculum()"
+                        class="glass-marble rounded-2xl px-4 py-3.5 text-xs font-semibold text-stoneGray hover:text-terracotta hover:border-terracotta/50 transition-all flex items-center gap-2">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Reiniciar notas</span>
+                </button>
             </div>
         </header>
 
-        <!-- Cuadro Interactivo del Plan de Estudios -->
-        <section class="bg-marbleCard p-5 sm:p-7 space-y-6 shadow-classical classical-frame" id="plan-estudios-section">
-            
-            <!-- Header con Promedio y Contadores -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-stoneBorder pb-4">
-                <div>
-                    <h2 class="font-serif text-base sm:text-xl font-bold text-inkDark flex items-center gap-2">
-                        <i data-lucide="columns-3" class="w-5 h-5 text-antiqueGold"></i>
-                        <span>Grilla Curricular & Correlativas</span>
-                    </h2>
-                    <p class="text-xs text-inkMuted mt-1">
-                        Las materias resaltadas en azul ya cumplen con sus correlatividades y están habilitadas para cursar.
-                    </p>
-                </div>
+        <!-- NAVEGACIÓN POR PESTAÑAS DE AÑO -->
+        <nav class="glass-marble rounded-2xl p-2 flex flex-wrap items-center justify-center gap-1.5" id="year-tabs">
+            <button data-year="all" class="tab-btn active px-4 py-2 rounded-xl text-xs font-bold bg-aegean text-white shadow-sm transition-all">
+                Todos los años
+            </button>
+            <button data-year="1" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-stoneGray hover:bg-white/80 hover:text-charcoal transition-all">
+                1º Año
+            </button>
+            <button data-year="2" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-stoneGray hover:bg-white/80 hover:text-charcoal transition-all">
+                2º Año
+            </button>
+            <button data-year="3" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-stoneGray hover:bg-white/80 hover:text-charcoal transition-all">
+                3º Año
+            </button>
+            <button data-year="4" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-stoneGray hover:bg-white/80 hover:text-charcoal transition-all">
+                4º Año
+            </button>
+            <button data-year="5" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-stoneGray hover:bg-white/80 hover:text-charcoal transition-all">
+                5º Año
+            </button>
+            <button data-year="6" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-stoneGray hover:bg-white/80 hover:text-charcoal transition-all">
+                6º Año & TFC
+            </button>
+        </nav>
 
-                <!-- Panel de Métricas -->
-                <div class="flex flex-wrap items-center gap-3 font-mono">
-                    <div class="bg-marbleSubtle border border-aegeanBlue/30 px-4 py-2 flex flex-col">
-                        <span class="text-[10px] text-inkMuted font-semibold">PROMEDIO</span>
-                        <span id="stat-gpa" class="text-lg font-extrabold text-aegeanBlue leading-tight">0.00</span>
-                    </div>
-                    <div class="bg-marbleSubtle border border-antiqueGold/40 px-4 py-2 flex flex-col">
-                        <span class="text-[10px] text-inkMuted font-semibold">APROBADAS</span>
-                        <span id="stat-passed" class="text-lg font-extrabold text-terracotta leading-tight">0 / 34</span>
-                    </div>
-                    <button onclick="resetCurriculum()" title="Borrar todas las notas guardadas"
-                            class="px-3.5 py-2.5 bg-white border border-stoneBorder hover:border-terracotta hover:text-terracotta text-inkMuted text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
-                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                        <span class="hidden sm:inline">REINICIAR</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Contenedor Vertical por Años -->
-            <div id="curriculum-container" class="space-y-8">
-                <!-- Renderizado dinámico vía JS -->
-            </div>
-
+        <!-- CONTENEDOR DE MATERIAS -->
+        <section id="curriculum-container" class="space-y-10">
+            <!-- Renderizado dinámico por JS -->
         </section>
 
-    </main>
+    </div>
 
-    <!-- Footer -->
-    <footer class="w-full max-w-4xl mx-auto mt-8 pt-5 border-t border-stoneBorder flex flex-col sm:flex-row items-center justify-between text-xs text-inkMuted gap-3 font-mono z-10">
-        <div class="flex items-center gap-2">
-            <span class="font-serif font-bold text-inkDark">FAU - UNLP</span>
-            <span class="text-stoneBorder">//</span>
-            <span>Plan de Estudios VI (Arquitectura)</span>
-        </div>
-        <div class="flex items-center gap-4">
-            <button onclick="copyPageLink()" class="hover:text-aegeanBlue font-semibold transition-colors flex items-center gap-1.5">
-                <i data-lucide="share-2" class="w-3.5 h-3.5"></i> COMPARTIR PÁGINA
+    <!-- FOOTER -->
+    <footer class="relative z-10 w-full border-t border-goldLeaf/25 bg-white/70 backdrop-blur-md py-4 px-6">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-stoneGray gap-2">
+            <span class="font-display font-bold text-sm text-charcoal">FAU • Universidad Nacional de La Plata — Plan VI</span>
+            <button onclick="copyPageLink()" class="text-aegean hover:text-terracotta font-semibold flex items-center gap-1.5 transition-colors">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>Compartir enlace</span>
             </button>
         </div>
     </footer>
 
     <script>
-        // Colores clásicos luminosos distintos por año al aprobar una materia
         const yearStyles = {
-            1: { card: 'approved-y1', text: 'text-blue-700', badge: 'border-blue-300 bg-blue-100/80 text-blue-800', inputBorder: 'border-blue-300' },
-            2: { card: 'approved-y2', text: 'text-amber-700', badge: 'border-amber-300 bg-amber-100/80 text-amber-800', inputBorder: 'border-amber-300' },
-            3: { card: 'approved-y3', text: 'text-lime-800', badge: 'border-lime-400 bg-lime-100/80 text-lime-900', inputBorder: 'border-lime-400' },
-            4: { card: 'approved-y4', text: 'text-teal-700', badge: 'border-teal-300 bg-teal-100/80 text-teal-800', inputBorder: 'border-teal-300' },
-            5: { card: 'approved-y5', text: 'text-red-700', badge: 'border-red-300 bg-red-100/80 text-red-800', inputBorder: 'border-red-300' },
-            6: { card: 'approved-y6', text: 'text-purple-700', badge: 'border-purple-300 bg-purple-100/80 text-purple-800', inputBorder: 'border-purple-300' }
+            1: { card: 'approved-y1', text: 'text-blue-800', pill: 'bg-blue-100 text-blue-800' },
+            2: { card: 'approved-y2', text: 'text-amber-800', pill: 'bg-amber-100 text-amber-800' },
+            3: { card: 'approved-y3', text: 'text-lime-900', pill: 'bg-lime-100 text-lime-900' },
+            4: { card: 'approved-y4', text: 'text-teal-800', pill: 'bg-teal-100 text-teal-800' },
+            5: { card: 'approved-y5', text: 'text-red-800', pill: 'bg-red-100 text-red-800' },
+            6: { card: 'approved-y6', text: 'text-purple-800', pill: 'bg-purple-100 text-purple-800' }
         };
 
-        // Plan de Estudios VI - Arquitectura UNLP
         const curriculumData = [
             {
-                period: "1º AÑO",
+                period: "Primer Año",
+                subtitle: "Ciclo Básico • Introducción al Proyecto y la Materialidad",
                 year: 1,
                 subjects: [
-                    { id: "arq1", code: "COD. 611", short: "Arq I", name: "Arquitectura I", meta: "Anual • Lun y Jue", prereqs: [] },
-                    { id: "teo1", code: "COD. 613", short: "Teoría I", name: "Teoría I", meta: "2º Sem • Martes", prereqs: [] },
-                    { id: "com1", code: "COD. 612", short: "Com I", name: "Comunicación I", meta: "Anual • Miércoles", prereqs: [] },
-                    { id: "sis_rep", code: "COD. 616", short: "Sist. Rep.", name: "Sistemas de Representación", meta: "Anual • Viernes", prereqs: [] },
-                    { id: "intro_mat", code: "COD. 615", short: "Intro Mat.", name: "Introducción a la Materialidad", meta: "1º Sem • Martes", prereqs: [] },
-                    { id: "elem_mf", code: "COD. 614", short: "Mat y Fís", name: "Elementos de Matemática y Física", meta: "Anual • Sábados", prereqs: [] }
+                    { id: "arq1", code: "611", short: "Arq I", name: "Arquitectura I", meta: "Anual • Lun y Jue", prereqs: [] },
+                    { id: "teo1", code: "613", short: "Teoría I", name: "Teoría I", meta: "2º Sem • Martes", prereqs: [] },
+                    { id: "com1", code: "612", short: "Com I", name: "Comunicación I", meta: "Anual • Miércoles", prereqs: [] },
+                    { id: "sis_rep", code: "616", short: "Sist. Rep.", name: "Sistemas de Representación", meta: "Anual • Viernes", prereqs: [] },
+                    { id: "intro_mat", code: "615", short: "Intro Mat.", name: "Introducción a la Materialidad", meta: "1º Sem • Martes", prereqs: [] },
+                    { id: "elem_mf", code: "614", short: "Mat y Fís", name: "Elementos de Matemática y Física", meta: "Anual • Sábados", prereqs: [] }
                 ]
             },
             {
-                period: "2º AÑO",
+                period: "Segundo Año",
+                subtitle: "Fundamentos Estructurales, Constructivos e Históricos",
                 year: 2,
                 subjects: [
-                    { id: "arq2", code: "COD. 621", short: "Arq II", name: "Arquitectura II", meta: "Anual • Lun y Jue", prereqs: ["arq1", "sis_rep"] },
-                    { id: "teo2", code: "COD. 623", short: "Teoría II", name: "Teoría II", meta: "2º Sem • Martes", prereqs: ["teo1"] },
-                    { id: "com2", code: "COD. 622", short: "Com II", name: "Comunicación II", meta: "Anual • Miércoles", prereqs: ["com1", "sis_rep"] },
-                    { id: "est1", code: "COD. 625", short: "Est I", name: "Estructuras I", meta: "Anual • Martes", prereqs: ["intro_mat", "elem_mf"] },
-                    { id: "proc1", code: "COD. 626", short: "Proc I", name: "Procesos Constructivos I", meta: "Anual • Viernes", prereqs: ["intro_mat"] },
-                    { id: "mat_ap", code: "COD. 624", short: "Mat Apl.", name: "Matemática Aplicada", meta: "1º Sem • Sábados", prereqs: ["elem_mf"] },
-                    { id: "hist1", code: "COD. 627", short: "Hist I", name: "Historia de la Arquitectura I", meta: "Anual • Miércoles", prereqs: ["teo1"] }
+                    { id: "arq2", code: "621", short: "Arq II", name: "Arquitectura II", meta: "Anual • Lun y Jue", prereqs: ["arq1", "sis_rep"] },
+                    { id: "teo2", code: "623", short: "Teoría II", name: "Teoría II", meta: "2º Sem • Martes", prereqs: ["teo1"] },
+                    { id: "com2", code: "622", short: "Com II", name: "Comunicación II", meta: "Anual • Miércoles", prereqs: ["com1", "sis_rep"] },
+                    { id: "est1", code: "625", short: "Est I", name: "Estructuras I", meta: "Anual • Martes", prereqs: ["intro_mat", "elem_mf"] },
+                    { id: "proc1", code: "626", short: "Proc I", name: "Procesos Constructivos I", meta: "Anual • Viernes", prereqs: ["intro_mat"] },
+                    { id: "mat_ap", code: "624", short: "Mat Apl.", name: "Matemática Aplicada", meta: "1º Sem • Sábados", prereqs: ["elem_mf"] },
+                    { id: "hist1", code: "627", short: "Hist I", name: "Historia de la Arquitectura I", meta: "Anual • Miércoles", prereqs: ["teo1"] }
                 ]
             },
             {
-                period: "3º AÑO",
+                period: "Tercer Año",
+                subtitle: "Escala Urbana, Instalaciones y Profundización Técnica",
                 year: 3,
                 subjects: [
-                    { id: "arq3", code: "COD. 631", short: "Arq III", name: "Arquitectura III", meta: "Anual • Lun y Jue", prereqs: ["arq2", "teo2"] },
-                    { id: "teo_ter", code: "COD. 633", short: "Teo. Terr.", name: "Teorías Territoriales", meta: "Anual • Martes", prereqs: ["teo2", "hist1"] },
-                    { id: "com3", code: "COD. 632", short: "Com III", name: "Comunicación III", meta: "Anual • Miércoles", prereqs: ["com2"] },
-                    { id: "est2", code: "COD. 635", short: "Est II", name: "Estructuras II", meta: "Anual • Martes", prereqs: ["est1", "mat_ap"] },
-                    { id: "proc2", code: "COD. 636", short: "Proc II", name: "Procesos Constructivos II", meta: "Anual • Viernes", prereqs: ["proc1"] },
-                    { id: "inst1", code: "COD. 634", short: "Inst I", name: "Instalaciones I", meta: "Anual • Viernes", prereqs: ["proc1", "elem_mf"] },
-                    { id: "hist2", code: "COD. 637", short: "Hist II", name: "Historia de la Arquitectura II", meta: "Anual • Miércoles", prereqs: ["hist1"] }
+                    { id: "arq3", code: "631", short: "Arq III", name: "Arquitectura III", meta: "Anual • Lun y Jue", prereqs: ["arq2", "teo2"] },
+                    { id: "teo_ter", code: "633", short: "Teo. Terr.", name: "Teorías Territoriales", meta: "Anual • Martes", prereqs: ["teo2", "hist1"] },
+                    { id: "com3", code: "632", short: "Com III", name: "Comunicación III", meta: "Anual • Miércoles", prereqs: ["com2"] },
+                    { id: "est2", code: "635", short: "Est II", name: "Estructuras II", meta: "Anual • Martes", prereqs: ["est1", "mat_ap"] },
+                    { id: "proc2", code: "636", short: "Proc II", name: "Procesos Constructivos II", meta: "Anual • Viernes", prereqs: ["proc1"] },
+                    { id: "inst1", code: "634", short: "Inst I", name: "Instalaciones I", meta: "Anual • Viernes", prereqs: ["proc1", "elem_mf"] },
+                    { id: "hist2", code: "637", short: "Hist II", name: "Historia de la Arquitectura II", meta: "Anual • Miércoles", prereqs: ["hist1"] }
                 ]
             },
             {
-                period: "4º AÑO",
+                period: "Cuarto Año",
+                subtitle: "Complejidad Proyectual, Planificación y Producción de Obra",
                 year: 4,
                 subjects: [
-                    { id: "arq4", code: "COD. 641", short: "Arq IV", name: "Arquitectura IV", meta: "Anual • Lun y Jue", prereqs: ["arq3", "est2", "proc2"] },
-                    { id: "plan1", code: "COD. 642", short: "Planif I", name: "Planificación Territorial I", meta: "Anual • Martes", prereqs: ["teo_ter", "hist2"] },
-                    { id: "est3", code: "COD. 645", short: "Est III", name: "Estructuras III", meta: "Anual • Martes", prereqs: ["est2"] },
-                    { id: "proc3", code: "COD. 646", short: "Proc III", name: "Procesos Constructivos III", meta: "Anual • Viernes", prereqs: ["proc2"] },
-                    { id: "inst2", code: "COD. 644", short: "Inst II", name: "Instalaciones II", meta: "1º Sem • Viernes", prereqs: ["inst1"] },
-                    { id: "prod1", code: "COD. 643", short: "Prod I", name: "Producción de Obras I", meta: "Anual • Miércoles", prereqs: ["proc2"] },
-                    { id: "hist3", code: "COD. 647", short: "Hist III", name: "Historia de la Arquitectura III", meta: "Anual • Miércoles", prereqs: ["hist2"] }
+                    { id: "arq4", code: "641", short: "Arq IV", name: "Arquitectura IV", meta: "Anual • Lun y Jue", prereqs: ["arq3", "est2", "proc2"] },
+                    { id: "plan1", code: "642", short: "Planif I", name: "Planificación Territorial I", meta: "Anual • Martes", prereqs: ["teo_ter", "hist2"] },
+                    { id: "est3", code: "645", short: "Est III", name: "Estructuras III", meta: "Anual • Martes", prereqs: ["est2"] },
+                    { id: "proc3", code: "646", short: "Proc III", name: "Procesos Constructivos III", meta: "Anual • Viernes", prereqs: ["proc2"] },
+                    { id: "inst2", code: "644", short: "Inst II", name: "Instalaciones II", meta: "1º Sem • Viernes", prereqs: ["inst1"] },
+                    { id: "prod1", code: "643", short: "Prod I", name: "Producción de Obras I", meta: "Anual • Miércoles", prereqs: ["proc2"] },
+                    { id: "hist3", code: "647", short: "Hist III", name: "Historia de la Arquitectura III", meta: "Anual • Miércoles", prereqs: ["hist2"] }
                 ]
             },
             {
-                period: "5º AÑO",
+                period: "Quinto Año",
+                subtitle: "Síntesis Territorial, Gestión y Formación Electiva",
                 year: 5,
                 subjects: [
-                    { id: "arq5", code: "COD. 651", short: "Arq V", name: "Arquitectura V", meta: "Anual • Lun y Jue", prereqs: ["arq4", "plan1", "est3", "proc3"] },
-                    { id: "plan2", code: "COD. 652", short: "Planif II", name: "Planificación Territorial II", meta: "Anual • Martes", prereqs: ["plan1"] },
-                    { id: "prod2", code: "COD. 653", short: "Prod II", name: "Producción de Obras II", meta: "Anual • Miércoles", prereqs: ["prod1", "proc3"] },
-                    { id: "elec1", code: "COD. 654", short: "Electiva I", name: "Electiva / Optativa 1", meta: "5º Año", prereqs: ["arq3"] }
+                    { id: "arq5", code: "651", short: "Arq V", name: "Arquitectura V", meta: "Anual • Lun y Jue", prereqs: ["arq4", "plan1", "est3", "proc3"] },
+                    { id: "plan2", code: "652", short: "Planif II", name: "Planificación Territorial II", meta: "Anual • Martes", prereqs: ["plan1"] },
+                    { id: "prod2", code: "653", short: "Prod II", name: "Producción de Obras II", meta: "Anual • Miércoles", prereqs: ["prod1", "proc3"] },
+                    { id: "elec1", code: "654", short: "Electiva I", name: "Electiva / Optativa 1", meta: "5º Año", prereqs: ["arq3"] }
                 ]
             },
             {
-                period: "6º AÑO & TRABAJO FINAL DE CARRERA",
+                period: "Sexto Año & Trabajo Final",
+                subtitle: "Práctica Profesional y Proyecto Final de Carrera",
                 year: 6,
                 subjects: [
-                    { id: "arq6", code: "COD. 661", short: "Arq VI", name: "Arquitectura VI", meta: "1º Sem • Lun y Jue", prereqs: ["arq5", "plan2", "prod2"] },
-                    { id: "prod3", code: "COD. 662", short: "Prod III", name: "Producción de Obras III", meta: "1º Sem • Miércoles", prereqs: ["prod2", "inst2"] },
-                    { id: "elec2", code: "COD. 663", short: "Electiva II", name: "Electiva / Optativa 2", meta: "6º Año", prereqs: ["arq4"] },
+                    { id: "arq6", code: "661", short: "Arq VI", name: "Arquitectura VI", meta: "1º Sem • Lun y Jue", prereqs: ["arq5", "plan2", "prod2"] },
+                    { id: "prod3", code: "662", short: "Prod III", name: "Producción de Obras III", meta: "1º Sem • Miércoles", prereqs: ["prod2", "inst2"] },
+                    { id: "elec2", code: "663", short: "Electiva II", name: "Electiva / Optativa 2", meta: "6º Año", prereqs: ["arq4"] },
                     { id: "pppa", code: "PPPA", short: "PPPA", name: "Práctica Profesional Asistida (40 hs + Seminario)", meta: "Requisito Final", prereqs: ["arq4", "prod1"], isPassFail: true },
-                    { id: "tfc", code: "COD. 664", short: "TFC", name: "Trabajo Final de Carrera", meta: "2º Sem • Proyecto Final", prereqs: ["arq6", "prod3", "hist3", "pppa"] }
+                    { id: "tfc", code: "664", short: "TFC", name: "Trabajo Final de Carrera", meta: "2º Sem • Proyecto Final", prereqs: ["arq6", "prod3", "hist3", "pppa"] }
                 ]
             }
         ];
 
-        // Mapa rápido ID -> Nombre corto para mostrar qué correlativa falta
         const subjectCodeMap = {};
         curriculumData.forEach(group => {
             group.subjects.forEach(sub => {
@@ -456,10 +391,22 @@
         });
 
         let savedGrades = JSON.parse(localStorage.getItem('joulescod_arqui_unlp_grades')) || {};
+        let selectedYear = 'all';
 
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             renderCurriculum();
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => {
+                        b.className = "tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-stoneGray hover:bg-white/80 hover:text-charcoal transition-all";
+                    });
+                    btn.className = "tab-btn active px-4 py-2 rounded-xl text-xs font-bold bg-aegean text-white shadow-sm transition-all";
+                    selectedYear = btn.dataset.year;
+                    renderCurriculum();
+                });
+            });
         });
 
         function isSubjectPassed(id) {
@@ -493,7 +440,7 @@
             savedGrades = {};
             localStorage.removeItem('joulescod_arqui_unlp_grades');
             renderCurriculum();
-            showToast("Historial de notas reiniciado");
+            showToast("Notas reiniciadas");
         }
 
         function renderCurriculum() {
@@ -503,90 +450,96 @@
             let totalPassedCount = 0;
             let totalSubjectsCount = 0;
 
-            container.innerHTML = curriculumData.map(group => {
-                const yStyle = yearStyles[group.year];
-
-                const cardsHtml = group.subjects.map(sub => {
+            // Calcular estadísticas globales siempre sobre toda la carrera
+            curriculumData.forEach(group => {
+                group.subjects.forEach(sub => {
                     totalSubjectsCount++;
-                    const passed = isSubjectPassed(sub.id);
-                    const unlocked = sub.prereqs.every(reqId => isSubjectPassed(reqId));
-
-                    if (passed) {
+                    if (isSubjectPassed(sub.id)) {
                         totalPassedCount++;
                         if (!sub.isPassFail && typeof savedGrades[sub.id] === 'number') {
                             sumNumericGrades += parseFloat(savedGrades[sub.id]);
                             totalNumericGrades++;
                         }
                     }
+                });
+            });
 
-                    let cardClass = 'subject-locked';
-                    let statusBadge = '';
-                    let inputBorderClass = 'border-stoneBorder';
-                    let noteTextClass = 'text-inkDark';
+            const visibleGroups = selectedYear === 'all'
+                ? curriculumData
+                : curriculumData.filter(g => String(g.year) === selectedYear);
+
+            container.innerHTML = visibleGroups.map(group => {
+                const yStyle = yearStyles[group.year];
+
+                const cardsHtml = group.subjects.map(sub => {
+                    const passed = isSubjectPassed(sub.id);
+                    const unlocked = sub.prereqs.every(reqId => isSubjectPassed(reqId));
+
+                    let cardClass = 'card-locked';
+                    let statusHtml = '';
 
                     if (passed) {
                         cardClass = yStyle.card;
-                        inputBorderClass = yStyle.inputBorder;
-                        noteTextClass = yStyle.text;
-                        statusBadge = `<span class="text-[10px] font-mono font-bold border px-2 py-0.5 ${yStyle.badge}">${sub.isPassFail ? 'ACREDITADA' : 'APROBADA'}</span>`;
+                        statusHtml = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${yStyle.pill}">${sub.isPassFail ? 'Acreditada' : 'Aprobada'}</span>`;
                     } else if (unlocked) {
-                        cardClass = 'subject-unlocked';
-                        inputBorderClass = 'border-blue-300';
-                        statusBadge = `<span class="text-[10px] font-mono font-semibold text-aegeanBlue bg-blue-100/70 border border-blue-200 px-2 py-0.5 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-aegeanBlue animate-pulse"></span> HABILITADA</span>`;
+                        cardClass = 'card-unlocked';
+                        statusHtml = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-aegean/10 text-aegean flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-aegean"></span>Disponible</span>`;
                     } else {
                         const missing = sub.prereqs
                             .filter(reqId => !isSubjectPassed(reqId))
                             .map(reqId => subjectCodeMap[reqId])
                             .join(', ');
-                        statusBadge = `<span class="text-[10px] font-mono text-inkMuted flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 shrink-0"></i> <span class="truncate">Req: ${missing}</span></span>`;
+                        statusHtml = `<span class="text-[11px] text-stoneGray flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 shrink-0"></i><span>Falta: ${missing}</span></span>`;
                     }
 
-                    let inputHtml = '';
+                    let actionHtml = '';
                     if (sub.isPassFail) {
-                        inputHtml = `
-                            <label class="flex items-center gap-2 cursor-pointer select-none font-mono text-xs bg-white border ${inputBorderClass} px-2.5 py-1 hover:border-aegeanBlue transition-colors shrink-0">
-                                <input type="checkbox" ${passed ? 'checked' : ''} onchange="updateGrade('${sub.id}', this.checked)" 
-                                       class="appearance-none w-3.5 h-3.5 bg-marbleSubtle border ${passed ? 'border-current ' + noteTextClass : 'border-stoneBorder'} checked:bg-current relative cursor-pointer transition-colors flex items-center justify-center after:content-['✓'] after:text-[10px] after:font-black after:text-white after:hidden checked:after:block">
-                                <span class="${passed ? noteTextClass + ' font-bold' : 'text-inkMuted'}">${passed ? 'HECHA' : 'MARCAR'}</span>
+                        actionHtml = `
+                            <label class="flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-white border border-stoneGray/25 hover:border-aegean transition-colors">
+                                <input type="checkbox" ${passed ? 'checked' : ''} onchange="updateGrade('${sub.id}', this.checked)"
+                                       class="appearance-none w-4 h-4 rounded bg-sandLight border border-stoneGray/40 checked:bg-olive checked:border-olive relative cursor-pointer transition-colors flex items-center justify-center after:content-['✓'] after:text-[11px] after:font-bold after:text-white after:hidden checked:after:block">
+                                <span class="text-xs font-semibold ${passed ? 'text-olive' : 'text-stoneGray'}">${passed ? 'Hecha' : 'Marcar'}</span>
                             </label>
                         `;
                     } else {
                         const gradeVal = savedGrades[sub.id] !== undefined ? savedGrades[sub.id] : '';
-                        inputHtml = `
-                            <div class="flex items-center bg-white border ${inputBorderClass} px-2.5 py-1 shrink-0">
-                                <span class="text-[10px] font-mono text-inkMuted mr-1.5">NOTA:</span>
-                                <input type="number" min="1" max="10" step="0.5" placeholder="-" value="${gradeVal}"
+                        actionHtml = `
+                            <div class="flex items-center gap-1.5 bg-white border border-stoneGray/25 rounded-xl px-2.5 py-1 shadow-inner">
+                                <span class="text-[10px] font-bold uppercase text-stoneGray">Nota</span>
+                                <input type="number" min="1" max="10" step="0.5" placeholder="—" value="${gradeVal}"
                                        onchange="updateGrade('${sub.id}', this.value)"
-                                       class="w-9 bg-transparent text-right font-mono text-xs font-bold ${noteTextClass} focus:outline-none">
+                                       class="w-8 bg-transparent text-center text-sm font-bold ${passed ? yStyle.text : 'text-charcoal'} focus:outline-none">
                             </div>
                         `;
                     }
 
                     return `
-                        <div class="p-3.5 border transition-all duration-200 flex flex-col justify-between gap-3 ${cardClass}">
-                            <div>
-                                <div class="flex items-center justify-between text-[10px] font-mono">
-                                    <span class="${passed ? yStyle.text : 'text-aegeanBlue'} font-bold tracking-wider">${sub.code}</span>
-                                    <span class="text-inkMuted">${sub.meta}</span>
+                        <div class="rounded-2xl p-4 transition-all duration-200 flex flex-col justify-between gap-4 ${cardClass}">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between text-[11px] font-medium text-stoneGray">
+                                    <span class="font-bold tracking-wider uppercase ${passed ? yStyle.text : 'text-aegean'}">Cód. ${sub.code}</span>
+                                    <span>${sub.meta}</span>
                                 </div>
-                                <h4 class="text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-inkDark' : 'text-inkMuted'} leading-snug mt-1">
+                                <h3 class="font-display text-lg font-bold leading-snug ${passed || unlocked ? 'text-charcoal' : 'text-stoneGray'}">
                                     ${sub.name}
-                                </h4>
+                                </h3>
                             </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-stoneBorder/70 gap-2">
-                                ${statusBadge}
-                                ${inputHtml}
+
+                            <div class="flex items-center justify-between pt-3 border-t border-black/5 gap-2">
+                                ${statusHtml}
+                                ${actionHtml}
                             </div>
                         </div>
                     `;
                 }).join('');
 
                 return `
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between border-l-4 border-antiqueGold pl-3 py-0.5 bg-marbleSubtle/60">
-                            <h3 class="font-serif text-xs sm:text-sm font-bold text-inkDark tracking-wide">${group.period}</h3>
+                    <div class="space-y-4">
+                        <div class="glass-marble rounded-2xl px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <h2 class="font-display text-2xl font-bold text-charcoal">${group.period}</h2>
+                            <span class="text-xs font-medium text-stoneGray">${group.subtitle}</span>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             ${cardsHtml}
                         </div>
                     </div>
@@ -609,7 +562,7 @@
             textarea.select();
             try {
                 document.execCommand('copy');
-                showToast("Enlace de la página copiado");
+                showToast("Enlace copiado al portapapeles");
             } catch (err) {
                 console.error(err);
             } finally {
