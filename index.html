@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,124 +10,113 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        bpBg: '#07111d',
-                        bpCard: 'rgba(11, 24, 41, 0.94)',
-                        bpBorder: '#1d3b5c',
-                        bpCyan: '#38bdf8',
-                        bpAmber: '#fbbf24',
-                        bpDraft: '#94a3b8',
+                        marbleBg: '#faf8f5',
+                        marbleCard: '#ffffff',
+                        marbleSubtle: '#f3efe8',
+                        stoneBorder: '#dfd7c8',
+                        aegeanBlue: '#1d4e73',
+                        terracotta: '#a6442c',
+                        antiqueGold: '#b5852a',
+                        oliveBronze: '#4c6444',
+                        inkDark: '#1f2421',
+                        inkMuted: '#5c615e',
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+                        serif: ['Cinzel', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
                     boxShadow: {
-                        'bp-glow': '0 0 16px rgba(56, 189, 248, 0.25), inset 0 0 8px rgba(56, 189, 248, 0.08)',
-                        'bp-card': '0 10px 30px rgba(2, 6, 14, 0.85)',
+                        'classical': '0 10px 30px -5px rgba(31, 36, 33, 0.07), 0 4px 10px -2px rgba(181, 133, 42, 0.08)',
+                        'card-hover': '0 6px 20px -4px rgba(29, 78, 115, 0.12)',
                     }
                 }
             }
         }
     </script>
 
-    <!-- Google Fonts & Lucide Icons -->
+    <!-- Google Fonts (Cinzel para estética clásica griega + Plus Jakarta Sans) & Lucide Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #07111d;
-            color: #e2e8f0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #faf8f5;
+            color: #1f2421;
             overflow-x: hidden;
-            /* Doble grilla milimetrada estilo plano blueprint */
+            /* Textura sutil de mármol claro y luz cálida mediterránea */
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.1) 0%, transparent 65%),
-                linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
-                linear-gradient(rgba(56, 189, 248, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
-            background-size: 100% 100%, 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+                radial-gradient(circle at 15% 10%, rgba(181, 133, 42, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 85% 90%, rgba(29, 78, 115, 0.06) 0%, transparent 50%),
+                linear-gradient(rgba(181, 133, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(181, 133, 42, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
             background-attachment: fixed;
         }
 
-        /* Marcas de cota / cruz arquitectónica en las esquinas */
-        .arch-corner {
+        /* Marco clásico doble estilo friso arquitectónico */
+        .classical-frame {
             position: relative;
+            border: 1px solid #dfd7c8;
         }
-        .arch-corner::before {
+        .classical-frame::after {
             content: '';
             position: absolute;
-            top: -4px;
-            left: -4px;
-            width: 12px;
-            height: 12px;
-            border-top: 1.5px solid #38bdf8;
-            border-left: 1.5px solid #38bdf8;
-            pointer-events: none;
-        }
-        .arch-corner::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            right: -4px;
-            width: 12px;
-            height: 12px;
-            border-bottom: 1.5px solid #fbbf24;
-            border-right: 1.5px solid #fbbf24;
+            inset: 4px;
+            border: 1px solid rgba(181, 133, 42, 0.25);
             pointer-events: none;
         }
 
-        /* Estado Habilitada (Brillo Blueprint Cyan) */
+        /* Estado Habilitada (Azul Egeo luminoso) */
         .subject-unlocked {
-            border-color: rgba(56, 189, 248, 0.65);
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.11) 0%, rgba(11, 24, 41, 0.95) 100%);
-            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2), inset 0 0 8px rgba(56, 189, 248, 0.08);
+            border-color: #2b6cb0;
+            background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+            box-shadow: 0 4px 14px rgba(29, 78, 115, 0.1);
         }
 
-        /* Estados Aprobada (Color distinto por año) */
+        /* Estados Aprobada (Paleta luminosa inspirada en frescos, mármol, terracota y bronce por año) */
         .approved-y1 {
-            border-color: rgba(56, 189, 248, 0.8);
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(11, 24, 41, 0.96) 100%);
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+            border-color: #2563eb;
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
         }
         .approved-y2 {
-            border-color: rgba(245, 158, 11, 0.8);
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(11, 24, 41, 0.96) 100%);
-            box-shadow: 0 0 12px rgba(245, 158, 11, 0.22);
+            border-color: #d97706;
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+            box-shadow: 0 3px 10px rgba(217, 119, 6, 0.08);
         }
         .approved-y3 {
-            border-color: rgba(163, 230, 53, 0.8);
-            background: linear-gradient(135deg, rgba(163, 230, 53, 0.14) 0%, rgba(11, 24, 41, 0.96) 100%);
-            box-shadow: 0 0 12px rgba(163, 230, 53, 0.2);
+            border-color: #4d7c0f;
+            background: linear-gradient(135deg, #f7fee7 0%, #ffffff 100%);
+            box-shadow: 0 3px 10px rgba(77, 124, 15, 0.08);
         }
         .approved-y4 {
-            border-color: rgba(45, 212, 191, 0.8);
-            background: linear-gradient(135deg, rgba(45, 212, 191, 0.15) 0%, rgba(11, 24, 41, 0.96) 100%);
-            box-shadow: 0 0 12px rgba(45, 212, 191, 0.22);
+            border-color: #0d9488;
+            background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+            box-shadow: 0 3px 10px rgba(13, 148, 136, 0.08);
         }
         .approved-y5 {
-            border-color: rgba(251, 113, 133, 0.8);
-            background: linear-gradient(135deg, rgba(251, 113, 133, 0.15) 0%, rgba(11, 24, 41, 0.96) 100%);
-            box-shadow: 0 0 12px rgba(251, 113, 133, 0.22);
+            border-color: #b91c1c;
+            background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+            box-shadow: 0 3px 10px rgba(185, 28, 28, 0.08);
         }
         .approved-y6 {
-            border-color: rgba(192, 132, 252, 0.8);
-            background: linear-gradient(135deg, rgba(192, 132, 252, 0.16) 0%, rgba(11, 24, 41, 0.96) 100%);
-            box-shadow: 0 0 12px rgba(192, 132, 252, 0.24);
+            border-color: #7e22ce;
+            background: linear-gradient(135deg, #faf5ff 0%, #ffffff 100%);
+            box-shadow: 0 3px 10px rgba(126, 34, 206, 0.08);
         }
 
-        /* Estado Bloqueada */
+        /* Estado Bloqueada (Piedra tenue) */
         .subject-locked {
-            border-color: rgba(29, 59, 92, 0.55);
-            background: rgba(7, 17, 29, 0.65);
-            opacity: 0.62;
+            border-color: #e6dfd3;
+            background: #f6f3ed;
+            opacity: 0.78;
         }
 
         /* Ocultar flechas de input number */
@@ -140,81 +129,124 @@
             -moz-appearance: textfield;
         }
 
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #07111d; }
-        ::-webkit-scrollbar-thumb { background: #38bdf8; }
-        ::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #f3efe8; }
+        ::-webkit-scrollbar-thumb { background: #c5b69c; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1d4e73; }
     </style>
 </head>
 
-<body class="min-h-screen flex flex-col justify-between items-center p-3 sm:p-6 lg:p-8 selection:bg-bpAmber selection:text-black relative">
+<body class="min-h-screen flex flex-col justify-between items-center p-3 sm:p-6 lg:p-8 selection:bg-aegeanBlue selection:text-white relative">
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 ease-out bg-bpBg border border-bpCyan text-bpCyan px-5 py-3 shadow-bp-glow flex items-center space-x-3 pointer-events-none font-mono text-xs">
-        <i data-lucide="compass" class="w-4 h-4 text-bpAmber animate-spin"></i>
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 ease-out bg-white border border-antiqueGold text-inkDark px-5 py-3 shadow-classical flex items-center space-x-3 pointer-events-none text-xs">
+        <i data-lucide="landmark" class="w-4 h-4 text-antiqueGold"></i>
         <div>
-            <span class="text-slate-400">[PLANO VI]:</span> <span id="toast-message" class="text-white font-bold">Actualizado</span>
+            <span class="text-antiqueGold font-bold font-serif">FAU // UNLP:</span> <span id="toast-message" class="font-medium">Actualizado</span>
         </div>
     </div>
 
     <!-- Main Container -->
     <main class="w-full max-w-4xl mx-auto space-y-6 my-auto z-10">
 
-        <!-- Top Technical Blueprint Bar -->
-        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 border-b border-bpBorder pb-2 px-1">
+        <!-- Barra Superior Clásica -->
+        <div class="flex items-center justify-between text-[11px] font-mono text-inkMuted border-b border-stoneBorder pb-2 px-1">
             <div class="flex items-center space-x-2">
-                <span class="inline-block w-2 h-2 bg-bpCyan"></span>
-                <span class="text-bpCyan font-bold tracking-widest">FAU // UNLP</span>
-                <span class="text-slate-600">|</span>
+                <span class="inline-block w-2 h-2 rounded-full bg-antiqueGold"></span>
+                <span class="text-aegeanBlue font-bold tracking-widest">FAU // UNLP</span>
+                <span class="text-stoneBorder">|</span>
                 <span>PLAN DE ESTUDIOS VI</span>
             </div>
             <div class="flex items-center space-x-3 text-[11px]">
-                <span>ESC 1:100</span>
-                <span class="text-slate-600">•</span>
-                <span class="text-bpAmber">ARQUITECTURA</span>
+                <span class="text-terracotta font-semibold">ARQUITECTURA</span>
+                <span class="text-stoneBorder">•</span>
+                <span>LA PLATA</span>
             </div>
         </div>
 
-        <!-- Hero Header Card con Ilustración Arquitectónica -->
-        <header class="relative bg-bpCard border border-bpBorder p-6 sm:p-8 backdrop-blur-xl overflow-hidden shadow-bp-card arch-corner">
+        <!-- Hero Header Card con Templo Griego Clásico -->
+        <header class="relative bg-marbleCard p-6 sm:p-8 overflow-hidden shadow-classical classical-frame">
             
-            <!-- Boceto SVG de Fachada / Perspectiva Arquitectónica -->
-            <svg class="absolute right-2 sm:right-8 top-1/2 -translate-y-1/2 w-[260px] sm:w-[340px] h-auto opacity-25 pointer-events-none text-bpCyan z-0"
-                 viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <!-- Líneas guía de fuga / cotas -->
-                <line x1="10" y1="190" x2="310" y2="190" stroke-width="1" stroke-dasharray="4 4"/>
-                <line x1="30" y1="20" x2="30" y2="205" stroke-width="0.8" stroke-dasharray="2 3"/>
-                <line x1="290" y1="20" x2="290" y2="205" stroke-width="0.8" stroke-dasharray="2 3"/>
-                <!-- Volumen principal moderno -->
-                <rect x="55" y="75" width="135" height="115" stroke-width="1.8"/>
-                <rect x="150" y="45" width="115" height="145" stroke-width="1.8"/>
-                <!-- Voladizo / Losa superior -->
-                <rect x="42" y="65" width="160" height="10" stroke-width="1.6"/>
-                <line x1="150" y1="45" x2="275" y2="45" stroke-width="2.2"/>
-                <!-- Ventanales y parasoles -->
-                <rect x="70" y="92" width="65" height="45" stroke-width="1.2"/>
-                <line x1="91" y1="92" x2="91" y2="137" stroke-width="1"/>
-                <line x1="113" y1="92" x2="113" y2="137" stroke-width="1"/>
-                <rect x="170" y="65" width="75" height="125" stroke-width="1.2"/>
-                <line x1="170" y1="105" x2="245" y2="105" stroke-width="1.2"/>
-                <line x1="170" y1="145" x2="245" y2="145" stroke-width="1.2"/>
-                <!-- Cotas -->
-                <line x1="55" y1="200" x2="265" y2="200" stroke-width="1" class="text-bpAmber"/>
-                <line x1="55" y1="196" x2="55" y2="204" stroke-width="1"/>
-                <line x1="265" y1="196" x2="265" y2="204" stroke-width="1"/>
+            <!-- Ilustración Vectorial de Templo Griego (Partenón / Orden Dórico) -->
+            <svg class="absolute right-0 sm:right-6 bottom-0 w-[290px] sm:w-[370px] h-auto opacity-[0.14] pointer-events-none text-aegeanBlue z-0"
+                 viewBox="0 0 360 220" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Frontón triangular clásico -->
+                <polygon points="20,75 180,15 340,75" stroke-width="2.5"/>
+                <polygon points="48,70 180,22 312,70" stroke-width="1.5"/>
+                <!-- Arquitrabe y Friso con triglifos -->
+                <rect x="28" y="75" width="304" height="14" stroke-width="2"/>
+                <rect x="32" y="89" width="296" height="10" stroke-width="1.8"/>
+                <line x1="65" y1="75" x2="65" y2="89" stroke-width="1.5"/>
+                <line x1="105" y1="75" x2="105" y2="89" stroke-width="1.5"/>
+                <line x1="145" y1="75" x2="145" y2="89" stroke-width="1.5"/>
+                <line x1="180" y1="75" x2="180" y2="89" stroke-width="1.5"/>
+                <line x1="215" y1="75" x2="215" y2="89" stroke-width="1.5"/>
+                <line x1="255" y1="75" x2="255" y2="89" stroke-width="1.5"/>
+                <line x1="295" y1="75" x2="295" y2="89" stroke-width="1.5"/>
+
+                <!-- 6 Columnas Dóricas con capiteles y estrías -->
+                <!-- Columna 1 -->
+                <rect x="42" y="99" width="26" height="6" stroke-width="1.6"/>
+                <rect x="45" y="105" width="20" height="87" stroke-width="1.8"/>
+                <line x1="51" y1="105" x2="51" y2="192" stroke-width="1"/>
+                <line x1="55" y1="105" x2="55" y2="192" stroke-width="1"/>
+                <line x1="59" y1="105" x2="59" y2="192" stroke-width="1"/>
+                <!-- Columna 2 -->
+                <rect x="92" y="99" width="26" height="6" stroke-width="1.6"/>
+                <rect x="95" y="105" width="20" height="87" stroke-width="1.8"/>
+                <line x1="101" y1="105" x2="101" y2="192" stroke-width="1"/>
+                <line x1="105" y1="105" x2="105" y2="192" stroke-width="1"/>
+                <line x1="109" y1="105" x2="109" y2="192" stroke-width="1"/>
+                <!-- Columna 3 -->
+                <rect x="142" y="99" width="26" height="6" stroke-width="1.6"/>
+                <rect x="145" y="105" width="20" height="87" stroke-width="1.8"/>
+                <line x1="151" y1="105" x2="151" y2="192" stroke-width="1"/>
+                <line x1="155" y1="105" x2="155" y2="192" stroke-width="1"/>
+                <line x1="159" y1="105" x2="159" y2="192" stroke-width="1"/>
+                <!-- Columna 4 -->
+                <rect x="192" y="99" width="26" height="6" stroke-width="1.6"/>
+                <rect x="195" y="105" width="20" height="87" stroke-width="1.8"/>
+                <line x1="201" y1="105" x2="201" y2="192" stroke-width="1"/>
+                <line x1="205" y1="105" x2="205" y2="192" stroke-width="1"/>
+                <line x1="209" y1="105" x2="209" y2="192" stroke-width="1"/>
+                <!-- Columna 5 -->
+                <rect x="242" y="99" width="26" height="6" stroke-width="1.6"/>
+                <rect x="245" y="105" width="20" height="87" stroke-width="1.8"/>
+                <line x1="251" y1="105" x2="251" y2="192" stroke-width="1"/>
+                <line x1="255" y1="105" x2="255" y2="192" stroke-width="1"/>
+                <line x1="259" y1="105" x2="259" y2="192" stroke-width="1"/>
+                <!-- Columna 6 -->
+                <rect x="292" y="99" width="26" height="6" stroke-width="1.6"/>
+                <rect x="295" y="105" width="20" height="87" stroke-width="1.8"/>
+                <line x1="301" y1="105" x2="301" y2="192" stroke-width="1"/>
+                <line x1="305" y1="105" x2="305" y2="192" stroke-width="1"/>
+                <line x1="309" y1="105" x2="309" y2="192" stroke-width="1"/>
+
+                <!-- Estilóbato / Escalones de base -->
+                <rect x="26" y="192" width="308" height="8" stroke-width="1.8"/>
+                <rect x="18" y="200" width="324" height="8" stroke-width="2"/>
+                <rect x="10" y="208" width="340" height="9" stroke-width="2.2"/>
             </svg>
 
             <div class="flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10 text-center md:text-left">
                 
-                <!-- Emblema Técnico -->
+                <!-- Emblema con Columna Jónica -->
                 <div class="relative shrink-0">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 bg-bpBg border border-bpCyan p-1.5 shadow-bp-glow relative">
-                        <span class="absolute -top-1 -left-1 w-2 h-2 bg-bpAmber"></span>
-                        <span class="absolute -bottom-1 -right-1 w-2 h-2 bg-bpCyan"></span>
-                        <div class="w-full h-full border border-bpBorder flex flex-col items-center justify-center bg-bpBg/90">
-                            <i data-lucide="compass" class="w-6 h-6 text-bpAmber mb-1"></i>
-                            <span class="font-mono text-xl font-black text-white tracking-tighter">ARQ</span>
-                            <span class="font-mono text-[9px] text-bpCyan tracking-widest">PLAN VI</span>
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 bg-marbleSubtle border-2 border-antiqueGold/60 p-1.5 shadow-sm flex flex-col items-center justify-center">
+                        <div class="w-full h-full border border-stoneBorder bg-white flex flex-col items-center justify-center">
+                            <!-- Ícono SVG de Capitel Jónico -->
+                            <svg class="w-8 h-8 text-antiqueGold mb-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 16h40"/>
+                                <path d="M14 22c-4 0-6 3-6 6s2 6 6 6c3 0 5-2 5-4s-2-3-3-3"/>
+                                <path d="M50 22c4 0 6 3 6 6s-2 6-6 6c-3 0-5-2-5-4s2-3 3-3"/>
+                                <line x1="19" y1="22" x2="45" y2="22"/>
+                                <line x1="22" y1="34" x2="22" y2="54"/>
+                                <line x1="32" y1="34" x2="32" y2="54"/>
+                                <line x1="42" y1="34" x2="42" y2="54"/>
+                                <path d="M16 54h32"/>
+                            </svg>
+                            <span class="font-serif text-lg font-bold text-inkDark tracking-wide leading-none">ARQ</span>
+                            <span class="font-mono text-[9px] text-aegeanBlue font-bold tracking-widest mt-1">PLAN VI</span>
                         </div>
                     </div>
                 </div>
@@ -223,70 +255,82 @@
                 <div class="flex-1 space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                            <div class="text-xs font-mono text-bpCyan flex items-center justify-center sm:justify-start gap-2">
-                                <span class="bg-bpCyan/10 px-2 py-0.5 border border-bpCyan/30">FACULTAD DE ARQUITECTURA Y URBANISMO</span>
-                                <span class="text-slate-600">//</span>
-                                <span class="text-slate-300">UNLP</span>
+                            <div class="text-[11px] font-mono text-aegeanBlue font-semibold flex items-center justify-center sm:justify-start gap-2">
+                                <span class="bg-aegeanBlue/10 px-2.5 py-0.5 border border-aegeanBlue/20">FACULTAD DE ARQUITECTURA Y URBANISMO</span>
+                                <span class="text-stoneBorder">//</span>
+                                <span class="text-inkMuted">UNLP</span>
                             </div>
-                            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mt-1.5">
+                            <h1 class="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-inkDark mt-2">
                                 Arquitectura — Plan VI
                             </h1>
                         </div>
 
-                        <div class="inline-flex items-center justify-center px-3 py-1 font-mono text-xs bg-bpAmber/10 text-bpAmber border border-bpAmber/40 self-center sm:self-start">
+                        <div class="inline-flex items-center justify-center px-3 py-1 font-mono text-xs font-semibold bg-amber-50 text-antiqueGold border border-antiqueGold/40 self-center sm:self-start">
                             6 Años + TFC
                         </div>
                     </div>
 
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-2xl font-mono">
-                        Seguimiento interactivo de carrera: cargá tus notas finales (≥ 4) para visualizar las materias habilitadas según correlatividades y calcular tu promedio general.
+                    <p class="text-inkMuted text-xs sm:text-sm leading-relaxed max-w-2xl">
+                        Seguimiento interactivo de la carrera: ingresá tus notas finales (<span class="font-semibold text-inkDark">≥ 4</span>) para descubrir qué materias tenés habilitadas para cursar y calcular tu promedio general.
                     </p>
 
                     <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 font-mono text-[11px]">
-                        <span class="px-2.5 py-1 bg-bpBg/90 text-bpCyan border border-bpCyan/30 flex items-center gap-1.5">
-                            <i data-lucide="ruler" class="w-3.5 h-3.5"></i>
+                        <span class="px-2.5 py-1 bg-marbleSubtle text-aegeanBlue border border-stoneBorder flex items-center gap-1.5 font-medium">
+                            <i data-lucide="landmark" class="w-3.5 h-3.5 text-antiqueGold"></i>
                             Proyecto & Teoría
                         </span>
-                        <span class="px-2.5 py-1 bg-bpBg/90 text-bpAmber border border-bpAmber/30 flex items-center gap-1.5">
-                            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        <span class="px-2.5 py-1 bg-marbleSubtle text-terracotta border border-stoneBorder flex items-center gap-1.5 font-medium">
+                            <i data-lucide="compass" class="w-3.5 h-3.5 text-terracotta"></i>
                             Tecnología & Estructuras
                         </span>
-                        <span class="px-2.5 py-1 bg-bpBg/90 text-emerald-300 border border-emerald-400/30 flex items-center gap-1.5">
-                            <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                        <span class="px-2.5 py-1 bg-marbleSubtle text-oliveBronze border border-stoneBorder flex items-center gap-1.5 font-medium">
+                            <i data-lucide="scroll-text" class="w-3.5 h-3.5 text-oliveBronze"></i>
                             Planeamiento & Historia
                         </span>
                     </div>
                 </div>
             </div>
+
+            <!-- Cenefa Griega (Meandro Clásico) inferior -->
+            <div class="w-full h-3 mt-6 opacity-35 overflow-hidden flex items-center" aria-hidden="true">
+                <svg class="w-full h-3 text-antiqueGold" preserveAspectRatio="none">
+                    <defs>
+                        <pattern id="greek-key" width="24" height="12" patternUnits="userSpaceOnUse">
+                            <path d="M0 11 H10 V3 H4 V7 H7 M10 11 H24 M14 11 V1 H24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="12" fill="url(#greek-key)"/>
+                </svg>
+            </div>
         </header>
 
         <!-- Cuadro Interactivo del Plan de Estudios -->
-        <section class="bg-bpCard border border-bpBorder p-5 sm:p-6 space-y-6 arch-corner" id="plan-estudios-section">
+        <section class="bg-marbleCard p-5 sm:p-7 space-y-6 shadow-classical classical-frame" id="plan-estudios-section">
             
             <!-- Header con Promedio y Contadores -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-bpBorder pb-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-stoneBorder pb-4">
                 <div>
-                    <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-                        <i data-lucide="drafting-compass" class="w-5 h-5 text-bpCyan"></i>
-                        <span>GRILLA CURRICULAR & CORRELATIVAS</span>
+                    <h2 class="font-serif text-base sm:text-xl font-bold text-inkDark flex items-center gap-2">
+                        <i data-lucide="columns-3" class="w-5 h-5 text-antiqueGold"></i>
+                        <span>Grilla Curricular & Correlativas</span>
                     </h2>
-                    <p class="text-xs text-slate-400 font-mono mt-1">
-                        Las materias iluminadas en cian ya tienen sus correlativas aprobadas y están listas para cursar.
+                    <p class="text-xs text-inkMuted mt-1">
+                        Las materias resaltadas en azul ya cumplen con sus correlatividades y están habilitadas para cursar.
                     </p>
                 </div>
 
                 <!-- Panel de Métricas -->
                 <div class="flex flex-wrap items-center gap-3 font-mono">
-                    <div class="bg-bpBg border border-bpCyan/50 px-3.5 py-2 flex flex-col">
-                        <span class="text-[10px] text-slate-400">PROMEDIO</span>
-                        <span id="stat-gpa" class="text-lg font-extrabold text-bpCyan leading-tight">0.00</span>
+                    <div class="bg-marbleSubtle border border-aegeanBlue/30 px-4 py-2 flex flex-col">
+                        <span class="text-[10px] text-inkMuted font-semibold">PROMEDIO</span>
+                        <span id="stat-gpa" class="text-lg font-extrabold text-aegeanBlue leading-tight">0.00</span>
                     </div>
-                    <div class="bg-bpBg border border-bpAmber/50 px-3.5 py-2 flex flex-col">
-                        <span class="text-[10px] text-slate-400">APROBADAS</span>
-                        <span id="stat-passed" class="text-lg font-extrabold text-bpAmber leading-tight">0 / 34</span>
+                    <div class="bg-marbleSubtle border border-antiqueGold/40 px-4 py-2 flex flex-col">
+                        <span class="text-[10px] text-inkMuted font-semibold">APROBADAS</span>
+                        <span id="stat-passed" class="text-lg font-extrabold text-terracotta leading-tight">0 / 34</span>
                     </div>
                     <button onclick="resetCurriculum()" title="Borrar todas las notas guardadas"
-                            class="px-3 py-2.5 bg-bpBg border border-bpBorder hover:border-rose-400 hover:text-rose-400 text-slate-300 text-xs transition-colors flex items-center gap-1.5">
+                            class="px-3.5 py-2.5 bg-white border border-stoneBorder hover:border-terracotta hover:text-terracotta text-inkMuted text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
                         <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">REINICIAR</span>
                     </button>
@@ -303,31 +347,31 @@
     </main>
 
     <!-- Footer -->
-    <footer class="w-full max-w-4xl mx-auto mt-8 pt-6 border-t border-bpBorder flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3 font-mono z-10">
+    <footer class="w-full max-w-4xl mx-auto mt-8 pt-5 border-t border-stoneBorder flex flex-col sm:flex-row items-center justify-between text-xs text-inkMuted gap-3 font-mono z-10">
         <div class="flex items-center gap-2">
-            <span>FAU - UNLP</span>
-            <span class="text-slate-600">//</span>
+            <span class="font-serif font-bold text-inkDark">FAU - UNLP</span>
+            <span class="text-stoneBorder">//</span>
             <span>Plan de Estudios VI (Arquitectura)</span>
         </div>
         <div class="flex items-center gap-4">
-            <button onclick="copyPageLink()" class="hover:text-bpCyan transition-colors flex items-center gap-1.5">
-                <i data-lucide="share-2" class="w-3.5 h-3.5"></i> COMPARTIR PLANO
+            <button onclick="copyPageLink()" class="hover:text-aegeanBlue font-semibold transition-colors flex items-center gap-1.5">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i> COMPARTIR PÁGINA
             </button>
         </div>
     </footer>
 
     <script>
-        // Colores distintos por año al aprobar una materia
+        // Colores clásicos luminosos distintos por año al aprobar una materia
         const yearStyles = {
-            1: { card: 'approved-y1', text: 'text-sky-300', badge: 'border-sky-400/50 bg-sky-400/15 text-sky-300', inputBorder: 'border-sky-400/60' },
-            2: { card: 'approved-y2', text: 'text-amber-300', badge: 'border-amber-400/50 bg-amber-400/15 text-amber-300', inputBorder: 'border-amber-400/60' },
-            3: { card: 'approved-y3', text: 'text-lime-300', badge: 'border-lime-400/50 bg-lime-400/15 text-lime-300', inputBorder: 'border-lime-400/60' },
-            4: { card: 'approved-y4', text: 'text-teal-300', badge: 'border-teal-400/50 bg-teal-400/15 text-teal-300', inputBorder: 'border-teal-400/60' },
-            5: { card: 'approved-y5', text: 'text-rose-300', badge: 'border-rose-400/50 bg-rose-400/15 text-rose-300', inputBorder: 'border-rose-400/60' },
-            6: { card: 'approved-y6', text: 'text-purple-300', badge: 'border-purple-400/50 bg-purple-400/15 text-purple-300', inputBorder: 'border-purple-400/60' }
+            1: { card: 'approved-y1', text: 'text-blue-700', badge: 'border-blue-300 bg-blue-100/80 text-blue-800', inputBorder: 'border-blue-300' },
+            2: { card: 'approved-y2', text: 'text-amber-700', badge: 'border-amber-300 bg-amber-100/80 text-amber-800', inputBorder: 'border-amber-300' },
+            3: { card: 'approved-y3', text: 'text-lime-800', badge: 'border-lime-400 bg-lime-100/80 text-lime-900', inputBorder: 'border-lime-400' },
+            4: { card: 'approved-y4', text: 'text-teal-700', badge: 'border-teal-300 bg-teal-100/80 text-teal-800', inputBorder: 'border-teal-300' },
+            5: { card: 'approved-y5', text: 'text-red-700', badge: 'border-red-300 bg-red-100/80 text-red-800', inputBorder: 'border-red-300' },
+            6: { card: 'approved-y6', text: 'text-purple-700', badge: 'border-purple-300 bg-purple-100/80 text-purple-800', inputBorder: 'border-purple-300' }
         };
 
-        // Plan de Estudios VI - Arquitectura UNLP (extraído de la grilla oficial)
+        // Plan de Estudios VI - Arquitectura UNLP
         const curriculumData = [
             {
                 period: "1º AÑO",
@@ -477,40 +521,40 @@
 
                     let cardClass = 'subject-locked';
                     let statusBadge = '';
-                    let inputBorderClass = 'border-bpBorder';
-                    let noteTextClass = 'text-white';
+                    let inputBorderClass = 'border-stoneBorder';
+                    let noteTextClass = 'text-inkDark';
 
                     if (passed) {
                         cardClass = yStyle.card;
                         inputBorderClass = yStyle.inputBorder;
                         noteTextClass = yStyle.text;
-                        statusBadge = `<span class="text-[10px] font-mono border px-1.5 py-0.5 ${yStyle.badge}">${sub.isPassFail ? 'ACREDITADA' : 'APROBADA'}</span>`;
+                        statusBadge = `<span class="text-[10px] font-mono font-bold border px-2 py-0.5 ${yStyle.badge}">${sub.isPassFail ? 'ACREDITADA' : 'APROBADA'}</span>`;
                     } else if (unlocked) {
                         cardClass = 'subject-unlocked';
-                        inputBorderClass = 'border-bpCyan/50';
-                        statusBadge = `<span class="text-[10px] font-mono text-bpCyan bg-bpCyan/10 border border-bpCyan/40 px-1.5 py-0.5 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-bpCyan animate-ping"></span> HABILITADA</span>`;
+                        inputBorderClass = 'border-blue-300';
+                        statusBadge = `<span class="text-[10px] font-mono font-semibold text-aegeanBlue bg-blue-100/70 border border-blue-200 px-2 py-0.5 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-aegeanBlue animate-pulse"></span> HABILITADA</span>`;
                     } else {
                         const missing = sub.prereqs
                             .filter(reqId => !isSubjectPassed(reqId))
                             .map(reqId => subjectCodeMap[reqId])
                             .join(', ');
-                        statusBadge = `<span class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 shrink-0"></i> <span class="truncate">Req: ${missing}</span></span>`;
+                        statusBadge = `<span class="text-[10px] font-mono text-inkMuted flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 shrink-0"></i> <span class="truncate">Req: ${missing}</span></span>`;
                     }
 
                     let inputHtml = '';
                     if (sub.isPassFail) {
                         inputHtml = `
-                            <label class="flex items-center gap-2 cursor-pointer select-none font-mono text-xs bg-bpBg border ${inputBorderClass} px-2.5 py-1 hover:border-bpCyan transition-colors shrink-0">
+                            <label class="flex items-center gap-2 cursor-pointer select-none font-mono text-xs bg-white border ${inputBorderClass} px-2.5 py-1 hover:border-aegeanBlue transition-colors shrink-0">
                                 <input type="checkbox" ${passed ? 'checked' : ''} onchange="updateGrade('${sub.id}', this.checked)" 
-                                       class="appearance-none w-3.5 h-3.5 bg-bpBg border ${passed ? 'border-current ' + noteTextClass : 'border-slate-600'} checked:bg-current relative cursor-pointer transition-colors flex items-center justify-center after:content-['✓'] after:text-[10px] after:font-black after:text-bpBg after:hidden checked:after:block">
-                                <span class="${passed ? noteTextClass + ' font-bold' : 'text-slate-400'}">${passed ? 'HECHA' : 'MARCAR'}</span>
+                                       class="appearance-none w-3.5 h-3.5 bg-marbleSubtle border ${passed ? 'border-current ' + noteTextClass : 'border-stoneBorder'} checked:bg-current relative cursor-pointer transition-colors flex items-center justify-center after:content-['✓'] after:text-[10px] after:font-black after:text-white after:hidden checked:after:block">
+                                <span class="${passed ? noteTextClass + ' font-bold' : 'text-inkMuted'}">${passed ? 'HECHA' : 'MARCAR'}</span>
                             </label>
                         `;
                     } else {
                         const gradeVal = savedGrades[sub.id] !== undefined ? savedGrades[sub.id] : '';
                         inputHtml = `
-                            <div class="flex items-center bg-bpBg border ${inputBorderClass} px-2 py-1 shrink-0">
-                                <span class="text-[10px] font-mono text-slate-400 mr-1.5">NOTA:</span>
+                            <div class="flex items-center bg-white border ${inputBorderClass} px-2.5 py-1 shrink-0">
+                                <span class="text-[10px] font-mono text-inkMuted mr-1.5">NOTA:</span>
                                 <input type="number" min="1" max="10" step="0.5" placeholder="-" value="${gradeVal}"
                                        onchange="updateGrade('${sub.id}', this.value)"
                                        class="w-9 bg-transparent text-right font-mono text-xs font-bold ${noteTextClass} focus:outline-none">
@@ -519,17 +563,17 @@
                     }
 
                     return `
-                        <div class="p-3.5 border transition-all duration-300 flex flex-col justify-between gap-3 ${cardClass}">
+                        <div class="p-3.5 border transition-all duration-200 flex flex-col justify-between gap-3 ${cardClass}">
                             <div>
                                 <div class="flex items-center justify-between text-[10px] font-mono">
-                                    <span class="${passed ? yStyle.text : 'text-bpCyan'} font-bold tracking-wider">${sub.code}</span>
-                                    <span class="text-slate-400">${sub.meta}</span>
+                                    <span class="${passed ? yStyle.text : 'text-aegeanBlue'} font-bold tracking-wider">${sub.code}</span>
+                                    <span class="text-inkMuted">${sub.meta}</span>
                                 </div>
-                                <h4 class="text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-white' : 'text-slate-400'} leading-snug mt-1">
+                                <h4 class="text-xs sm:text-sm font-bold ${passed || unlocked ? 'text-inkDark' : 'text-inkMuted'} leading-snug mt-1">
                                     ${sub.name}
                                 </h4>
                             </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-bpBorder/60 gap-2">
+                            <div class="flex items-center justify-between pt-2 border-t border-stoneBorder/70 gap-2">
                                 ${statusBadge}
                                 ${inputHtml}
                             </div>
@@ -539,8 +583,8 @@
 
                 return `
                     <div class="space-y-3">
-                        <div class="flex items-center justify-between border-l-2 border-bpAmber pl-3">
-                            <h3 class="text-xs sm:text-sm font-extrabold font-mono text-white tracking-wide">${group.period}</h3>
+                        <div class="flex items-center justify-between border-l-4 border-antiqueGold pl-3 py-0.5 bg-marbleSubtle/60">
+                            <h3 class="font-serif text-xs sm:text-sm font-bold text-inkDark tracking-wide">${group.period}</h3>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                             ${cardsHtml}
@@ -565,7 +609,7 @@
             textarea.select();
             try {
                 document.execCommand('copy');
-                showToast("Enlace del plano copiado");
+                showToast("Enlace de la página copiado");
             } catch (err) {
                 console.error(err);
             } finally {
