@@ -313,6 +313,13 @@
                         class="p-2 rounded-lg text-taupe hover:text-terracotta hover:bg-alabaster transition-colors">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                 </button>
+                
+                <button onclick="toggleCorrelativasModal()" title="Reglas de pase de año y correlativas"
+                        aria-expanded="false" id="btn-correlativas"
+                        class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-taupe hover:text-aegean hover:bg-alabaster transition-colors">
+                    <i data-lucide="scroll-text" class="w-5 h-5"></i>
+                    <span class="text-xs font-semibold">Especificaciones</span>
+                </button>
             </div>
         </div>
     </div>
@@ -418,6 +425,60 @@
 
     </main>
 
+    <!-- Panel / Modal de condiciones para cursar materias por año -->
+    <div id="correlativas-modal" onclick="handleBackdropClick(event)"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/45 backdrop-blur-xs p-4">
+        <div class="marble-panel w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl p-5 sm:p-7 space-y-4 text-espresso">
+            <div class="flex items-start justify-between gap-3 border-b border-gold/30 pb-3">
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-terracotta">Plan de Estudios VI • FAU UNLP</p>
+                    <h2 class="font-classical text-xl sm:text-2xl font-bold text-[#17191a]">Condiciones de Pase por Año</h2>
+                </div>
+                <button onclick="toggleCorrelativasModal(false)" title="Cerrar"
+                        class="p-1.5 rounded-lg text-taupe hover:text-terracotta hover:bg-alabaster transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+                <div class="bg-white/80 rounded-xl p-3.5 border border-sandstone">
+                    <p class="font-classical font-bold text-terracotta">2º Año</p>
+                    <p class="text-taupe mt-0.5">Mínimo <strong class="text-espresso">4 cursadas</strong> aprobadas de 1º y <strong class="text-espresso">2 finales</strong> de 1º (además de la correlativa directa de cada materia).</p>
+                </div>
+
+                <div class="bg-white/80 rounded-xl p-3.5 border border-sandstone">
+                    <p class="font-classical font-bold text-terracotta">3º Año</p>
+                    <p class="text-taupe mt-0.5"><strong class="text-espresso">Todas las cursadas</strong> de 1º aprobadas (más la correlativa directa de cada materia).</p>
+                </div>
+
+                <div class="bg-white/80 rounded-xl p-3.5 border border-sandstone">
+                    <p class="font-classical font-bold text-terracotta">4º Año</p>
+                    <p class="text-taupe mt-0.5">Sin requisitos globales adicionales de pase de año (solo la correlativa directa de cada asignatura).</p>
+                </div>
+
+                <div class="bg-white/80 rounded-xl p-3.5 border border-sandstone">
+                    <p class="font-classical font-bold text-terracotta">5º Año</p>
+                    <ul class="list-disc list-inside text-taupe mt-1 space-y-1">
+                        <li><strong class="text-espresso">Todos los finales</strong> de 1º y 2º aprobados.</li>
+                        <li>Mínimo <strong class="text-espresso">5 cursadas</strong> de 3º (incluyendo <strong class="text-espresso">Arq III</strong> y <strong class="text-espresso">Teo. Terr.</strong>).</li>
+                        <li>Mínimo <strong class="text-espresso">2 finales</strong> de 3º (incluyendo <strong class="text-espresso">Arq III</strong>).</li>
+                        <li>Cursadas de 4º: <strong class="text-espresso">Arq IV</strong>, <strong class="text-espresso">Prod I</strong> y <strong class="text-espresso">Planif I</strong> (si solo falta <em>Prod I</em> o <em>Planif I</em>, se habilitan <em>Arq V</em> y <em>Electiva I</em>).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white/80 rounded-xl p-3.5 border border-sandstone">
+                    <p class="font-classical font-bold text-terracotta">Semestre Integrador (6º Año)</p>
+                    <ul class="list-disc list-inside text-taupe mt-1 space-y-1">
+                        <li><strong class="text-espresso">Todos los finales</strong> de 1º y 3º aprobados.</li>
+                        <li><strong class="text-espresso">Todas las cursadas</strong> de 4º aprobadas.</li>
+                        <li>Mínimo <strong class="text-espresso">5 finales</strong> de 4º (<em>Arq IV</em> cuenta).</li>
+                        <li>Cursada de <strong class="text-espresso">Arq V</strong> aprobada.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Notificación flotante -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 ease-out bg-ivory border border-gold text-espresso px-5 py-3 rounded-full shadow-lg flex items-center space-x-2.5 pointer-events-none text-xs font-semibold">
         <i data-lucide="landmark" class="w-4 h-4 text-gold"></i>
@@ -479,7 +540,7 @@
                 year: 3,
                 subjects: [
                     { id: "arq3", code: "631", short: "Arq III", name: "Arquitectura III", meta: "Anual • Lun y Jue", prereqs: ["arq2"] },
-                    { id: "teo_ter", code: "633", short: "Teo. Terr.", name: "Teorías Territoriales", meta: "Anual • Martes", prereqs: [] },
+                    { id: "teo_ter", code: "633", short: "Teo. Terr.", name: "Teorías Territoriales", meta: "1º Sem • Martes", prereqs: [] },
                     { id: "com3", code: "632", short: "Com III", name: "Comunicación III", meta: "Anual • Miércoles", prereqs: ["com2"] },
                     { id: "est2", code: "635", short: "Est II", name: "Estructuras II", meta: "Anual • Martes", prereqs: ["est1"] },
                     { id: "proc2", code: "636", short: "Proc II", name: "Procesos Constructivos II", meta: "Anual • Viernes", prereqs: ["proc1"] },
@@ -509,8 +570,8 @@
                     { id: "arq5", code: "651", short: "Arq V", name: "Arquitectura V", meta: "Anual • Lun y Jue", prereqs: ["arq4"] },
                     { id: "plan2", code: "652", short: "Planif II", name: "Planificación Territorial II", meta: "Anual • Martes", prereqs: ["plan1"] },
                     { id: "prod2", code: "653", short: "Prod II", name: "Producción de Obras II", meta: "Anual • Miércoles", prereqs: ["prod1"] },
-                    { id: "elec1", code: "654", short: "Electiva I", name: "Asignatura Electiva I", meta: "Trimestral • Electiva", prereqs: [] },
-                    { id: "elec2", code: "663", short: "Electiva II", name: "Asignatura Electiva II", meta: "Trimestral • Electiva", prereqs: ["elec1"] },
+                    { id: "elec1", code: "654", short: "Electiva I", name: "Asignatura Electiva I", meta: "1º Sem • Electiva", prereqs: [] },
+                    { id: "elec2", code: "663", short: "Electiva II", name: "Asignatura Electiva II", meta: "2º Sem • Electiva", prereqs: ["elec1"] },
                     { id: "pppa", code: "PPPA", short: "PPPA", name: "Práctica Pre Profesional Asistida", meta: "40 hs • Obligatoria", prereqs: [], isPassFail: true }
                 ]
             },
@@ -912,6 +973,38 @@
                 toast.classList.add('translate-y-24', 'opacity-0');
             }, 2500);
         }
+
+        function toggleCorrelativasModal(forceState) {
+            const modal = document.getElementById('correlativas-modal');
+            const btn = document.getElementById('btn-correlativas');
+            if (!modal) return;
+
+            const isOpen = !modal.classList.contains('hidden');
+            const nextOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+
+            if (nextOpen) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                if (btn) btn.setAttribute('aria-expanded', 'true');
+                lucide.createIcons();
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        function handleBackdropClick(event) {
+            if (event.target && event.target.id === 'correlativas-modal') {
+                toggleCorrelativasModal(false);
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                toggleCorrelativasModal(false);
+            }
+        });
     </script>
 </body>
 </html>
