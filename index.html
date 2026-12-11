@@ -466,13 +466,13 @@
                 subtitle: "Fundamentos Estructurales, Constructivos e Históricos",
                 year: 2,
                 subjects: [
-                    { id: "arq2", code: "621", short: "Arq II", name: "Arquitectura II", meta: "Anual • Lun y Jue", prereqs: ["arq1", "sis_rep"] },
+                    { id: "arq2", code: "621", short: "Arq II", name: "Arquitectura II", meta: "Anual • Lun y Jue", prereqs: ["arq1"] },
                     { id: "teo2", code: "623", short: "Teoría II", name: "Teoría II", meta: "2º Sem • Martes", prereqs: ["teo1"] },
-                    { id: "com2", code: "622", short: "Com II", name: "Comunicación II", meta: "Anual • Miércoles", prereqs: ["com1", "sis_rep"] },
-                    { id: "est1", code: "625", short: "Est I", name: "Estructuras I", meta: "Anual • Martes", prereqs: ["intro_mat", "elem_mf"] },
+                    { id: "com2", code: "622", short: "Com II", name: "Comunicación II", meta: "Anual • Miércoles", prereqs: ["com1"] },
+                    { id: "est1", code: "625", short: "Est I", name: "Estructuras I", meta: "Anual • Martes", prereqs: ["intro_mat"] },
                     { id: "proc1", code: "626", short: "Proc I", name: "Procesos Constructivos I", meta: "Anual • Viernes", prereqs: ["intro_mat"] },
                     { id: "mat_ap", code: "624", short: "Mat Apl.", name: "Matemática Aplicada", meta: "1º Sem • Sábados", prereqs: ["elem_mf"] },
-                    { id: "hist1", code: "627", short: "Hist I", name: "Historia de la Arquitectura I", meta: "Anual • Miércoles", prereqs: ["teo1"] }
+                    { id: "hist1", code: "627", short: "Hist I", name: "Historia de la Arquitectura I", meta: "Anual • Miércoles", prereqs: [] }
                 ]
             },
             {
@@ -480,12 +480,12 @@
                 subtitle: "Escala Urbana, Instalaciones y Profundización Técnica",
                 year: 3,
                 subjects: [
-                    { id: "arq3", code: "631", short: "Arq III", name: "Arquitectura III", meta: "Anual • Lun y Jue", prereqs: ["arq2", "teo2"] },
-                    { id: "teo_ter", code: "633", short: "Teo. Terr.", name: "Teorías Territoriales", meta: "Anual • Martes", prereqs: ["teo2", "hist1"] },
+                    { id: "arq3", code: "631", short: "Arq III", name: "Arquitectura III", meta: "Anual • Lun y Jue", prereqs: ["arq2"] },
+                    { id: "teo_ter", code: "633", short: "Teo. Terr.", name: "Teorías Territoriales", meta: "Anual • Martes", prereqs: [] },
                     { id: "com3", code: "632", short: "Com III", name: "Comunicación III", meta: "Anual • Miércoles", prereqs: ["com2"] },
-                    { id: "est2", code: "635", short: "Est II", name: "Estructuras II", meta: "Anual • Martes", prereqs: ["est1", "mat_ap"] },
+                    { id: "est2", code: "635", short: "Est II", name: "Estructuras II", meta: "Anual • Martes", prereqs: ["est1"] },
                     { id: "proc2", code: "636", short: "Proc II", name: "Procesos Constructivos II", meta: "Anual • Viernes", prereqs: ["proc1"] },
-                    { id: "inst1", code: "634", short: "Inst I", name: "Instalaciones I", meta: "Anual • Viernes", prereqs: ["proc1", "elem_mf"] },
+                    { id: "inst1", code: "634", short: "Inst I", name: "Instalaciones I", meta: "Anual • Viernes", prereqs: ["intro_mat"] },
                     { id: "hist2", code: "637", short: "Hist II", name: "Historia de la Arquitectura II", meta: "Anual • Miércoles", prereqs: ["hist1"] }
                 ]
             },
@@ -494,12 +494,12 @@
                 subtitle: "Complejidad Proyectual, Planificación y Producción de Obra",
                 year: 4,
                 subjects: [
-                    { id: "arq4", code: "641", short: "Arq IV", name: "Arquitectura IV", meta: "Anual • Lun y Jue", prereqs: ["arq3", "est2", "proc2"] },
-                    { id: "plan1", code: "642", short: "Planif I", name: "Planificación Territorial I", meta: "Anual • Martes", prereqs: ["teo_ter", "hist2"] },
+                    { id: "arq4", code: "641", short: "Arq IV", name: "Arquitectura IV", meta: "Anual • Lun y Jue", prereqs: ["arq3"] },
+                    { id: "plan1", code: "642", short: "Planif I", name: "Planificación Territorial I", meta: "Anual • Martes", prereqs: ["teo_ter"] },
                     { id: "est3", code: "645", short: "Est III", name: "Estructuras III", meta: "Anual • Martes", prereqs: ["est2"] },
                     { id: "proc3", code: "646", short: "Proc III", name: "Procesos Constructivos III", meta: "Anual • Viernes", prereqs: ["proc2"] },
                     { id: "inst2", code: "644", short: "Inst II", name: "Instalaciones II", meta: "1º Sem • Viernes", prereqs: ["inst1"] },
-                    { id: "prod1", code: "643", short: "Prod I", name: "Producción de Obras I", meta: "Anual • Miércoles", prereqs: ["proc2"] },
+                    { id: "prod1", code: "643", short: "Prod I", name: "Producción de Obras I", meta: "Anual • Miércoles", prereqs: ["intro_mat"] },
                     { id: "hist3", code: "647", short: "Hist III", name: "Historia de la Arquitectura III", meta: "Anual • Miércoles", prereqs: ["hist2"] }
                 ]
             },
@@ -508,10 +508,12 @@
                 subtitle: "Síntesis Territorial, Gestión y Formación Electiva",
                 year: 5,
                 subjects: [
-                    { id: "arq5", code: "651", short: "Arq V", name: "Arquitectura V", meta: "Anual • Lun y Jue", prereqs: ["arq4", "plan1", "est3", "proc3"] },
+                    { id: "arq5", code: "651", short: "Arq V", name: "Arquitectura V", meta: "Anual • Lun y Jue", prereqs: ["arq4"] },
                     { id: "plan2", code: "652", short: "Planif II", name: "Planificación Territorial II", meta: "Anual • Martes", prereqs: ["plan1"] },
-                    { id: "prod2", code: "653", short: "Prod II", name: "Producción de Obras II", meta: "Anual • Miércoles", prereqs: ["prod1", "proc3"] },
-                    { id: "elec1", code: "654", short: "Electiva I", name: "Electiva / Optativa 1", meta: "5º Año", prereqs: ["arq3"] }
+                    { id: "prod2", code: "653", short: "Prod II", name: "Producción de Obras II", meta: "Anual • Miércoles", prereqs: ["prod1"] },
+                    { id: "elec1", code: "654", short: "Electiva I", name: "Asignatura Electiva I", meta: "Trimestral • Electiva", prereqs: [] },
+                    { id: "elec2", code: "663", short: "Electiva II", name: "Asignatura Electiva II", meta: "Trimestral • Electiva", prereqs: ["elec1"] },
+                    { id: "pppa", code: "PPPA", short: "PPPA", name: "Práctica Pre Profesional Asistida", meta: "40 hs • Obligatoria", prereqs: [], isPassFail: true }
                 ]
             },
             {
@@ -519,11 +521,8 @@
                 subtitle: "Práctica Profesional y Proyecto Final de Carrera",
                 year: 6,
                 subjects: [
-                    { id: "arq6", code: "661", short: "Arq VI", name: "Arquitectura VI", meta: "1º Sem • Lun y Jue", prereqs: ["arq5", "plan2", "prod2"] },
-                    { id: "prod3", code: "662", short: "Prod III", name: "Producción de Obras III", meta: "1º Sem • Miércoles", prereqs: ["prod2", "inst2"] },
-                    { id: "elec2", code: "663", short: "Electiva II", name: "Electiva / Optativa 2", meta: "6º Año", prereqs: ["arq4"] },
-                    { id: "pppa", code: "PPPA", short: "PPPA", name: "Práctica Profesional Asistida (40 hs + Seminario)", meta: "Requisito Final", prereqs: ["arq4", "prod1"], isPassFail: true },
-                    { id: "tfc", code: "664", short: "TFC", name: "Trabajo Final de Carrera", meta: "2º Sem • Proyecto Final", prereqs: ["arq6", "prod3", "hist3", "pppa"] }
+                    { id: "prod3", code: "662", short: "Prác. Prod. Obras", name: "Práctica y Producción de Obras", meta: "Semestral • Obligatoria", prereqs: ["prod2"] },
+                    { id: "tfc", code: "664", short: "TFC", name: "Trabajo Final de Carrera", meta: "Semestral • Proyecto Final", prereqs: ["arq5"] }
                 ]
             }
         ];
