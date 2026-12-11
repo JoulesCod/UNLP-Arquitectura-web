@@ -413,7 +413,7 @@
                     5º Año
                 </button>
                 <button data-year="6" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/85 text-taupe border border-sandstone hover:border-aegean hover:text-espresso transition-all">
-                    6º Año & TFC
+                    6º Año & PFC
                 </button>
             </div>
         </header>
@@ -581,7 +581,7 @@
                 year: 6,
                 subjects: [
                     { id: "prod3", code: "662", short: "PPO", name: "Práctica y Producción de Obras", meta: "Semestral • Obligatoria", prereqs: ["prod2"] },
-                    { id: "tfc", code: "664", short: "TFC", name: "Trabajo Final de Carrera", meta: "Semestral • Proyecto Final", prereqs: ["arq5"], noCursada: true }
+                    { id: "pfc", code: "664", short: "PFC", name: "Proyecto Final de Carrera", meta: "Semestral • Proyecto Final", prereqs: ["arq5"], noCursada: true }
                 ]
             }
         ];
@@ -597,8 +597,8 @@
 
         let savedGrades = JSON.parse(localStorage.getItem('joulescod_arqui_unlp_grades')) || {};
         let savedMarked = JSON.parse(localStorage.getItem('joulescod_arqui_unlp_marked')) || {};
-        if (savedMarked.tfc) {
-            delete savedMarked.tfc;
+        if (savedMarked.pfc) {
+            delete savedMarked.pfc;
             localStorage.setItem('joulescod_arqui_unlp_marked', JSON.stringify(savedMarked));
         }
         let selectedYear = 'all';
@@ -629,11 +629,11 @@
 
         // Cursada aprobada (marcada manualmente o aprobada con final)
         function isCursadaPassed(id) {
-            if (id === 'tfc') return false;
+            if (id === 'pfc') return false;
             return Boolean(savedMarked[id]) || isFinalPassed(id);
         }
 
-        // Materia completamente aprobada (si tiene cursada y final, requiere final; si es PPPA, requiere acreditación; si es TFC, requiere nota >= 4)
+        // Materia completamente aprobada (si tiene cursada y final, requiere final; si es PPPA, requiere acreditación; si es PFC, requiere nota >= 4)
         function isSubjectPassed(id) {
             return isFinalPassed(id);
         }
@@ -767,7 +767,7 @@
         }
 
         function toggleMarked(id, checked) {
-            if (id === 'tfc') return;
+            if (id === 'pfc') return;
             if (checked) {
                 savedMarked[id] = true;
             } else {
@@ -791,7 +791,7 @@
                     if (num > 10) num = 10;
                     if (num < 1) num = 1;
                     savedGrades[id] = num;
-                    if (num >= 4 && id !== 'tfc') {
+                    if (num >= 4 && id !== 'pfc') {
                         savedMarked[id] = true;
                         localStorage.setItem('joulescod_arqui_unlp_marked', JSON.stringify(savedMarked));
                     }
