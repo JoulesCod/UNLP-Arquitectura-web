@@ -522,7 +522,7 @@
                 year: 6,
                 subjects: [
                     { id: "prod3", code: "662", short: "Prác. Prod. Obras", name: "Práctica y Producción de Obras", meta: "Semestral • Obligatoria", prereqs: ["prod2"] },
-                    { id: "tfc", code: "664", short: "TFC", name: "Trabajo Final de Carrera", meta: "Semestral • Proyecto Final", prereqs: ["arq5"] }
+                    { id: "tfc", code: "664", short: "TFC", name: "Trabajo Final de Carrera", meta: "Semestral • Proyecto Final", prereqs: ["arq5"], noCursada: true }
                 ]
             }
         ];
@@ -536,6 +536,10 @@
 
         let savedGrades = JSON.parse(localStorage.getItem('joulescod_arqui_unlp_grades')) || {};
         let savedMarked = JSON.parse(localStorage.getItem('joulescod_arqui_unlp_marked')) || {};
+        if (savedMarked.tfc) {
+            delete savedMarked.tfc;
+            localStorage.setItem('joulescod_arqui_unlp_marked', JSON.stringify(savedMarked));
+        }
         let selectedYear = 'all';
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -641,7 +645,7 @@
 
                 const cardsHtml = group.subjects.map(sub => {
                     const passed = isSubjectPassed(sub.id);
-                    const marked = isSubjectMarked(sub.id);
+                    const marked = !sub.noCursada && isSubjectMarked(sub.id);
                     const unlocked = sub.prereqs.every(reqId => isPrereqMet(reqId));
 
                     let cardClass = 'card-locked';
@@ -669,9 +673,19 @@
                         actionHtml = `
                             <label class="flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-lg bg-white border border-sandstone hover:border-aegean transition-colors">
                                 <input type="checkbox" ${passed ? 'checked' : ''} onchange="updateGrade('${sub.id}', this.checked)"
-                                       class="appearance-none w-4 h-4 rounded bg-ivory border border-taupe/40 checked:bg-olive checked:border-olive relative cursor-pointer transition-colors flex items-center justify-center after:content-['✓'] after:text-[11px] after:font-bold after:text-white after:hidden checked:after:block">
+                                    class="appearance-none w-4 h-4 rounded bg-ivory border border-taupe/40 checked:bg-olive checked:border-olive relative cursor-pointer transition-colors flex items-center justify-center after:content-['✓'] after:text-[11px] after:font-bold after:text-white after:hidden checked:after:block">
                                 <span class="text-xs font-semibold ${passed ? 'text-olive' : 'text-taupe'}">${passed ? 'Hecha' : 'Marcar'}</span>
                             </label>
+                        `;
+                    } else if (sub.noCursada) {
+                        const gradeVal = savedGrades[sub.id] !== undefined ? savedGrades[sub.id] : '';
+                        actionHtml = `
+                            <div class="flex items-center gap-1.5 bg-white border border-sandstone rounded-lg px-2.5 py-1">
+                                <span class="text-[10px] font-bold uppercase text-taupe">Nota</span>
+                                <input type="number" min="1" max="10" step="0.5" placeholder="—" value="${gradeVal}"
+                                    onchange="updateGrade('${sub.id}', this.value)"
+                                    class="w-8 bg-transparent text-center text-sm font-bold ${passed ? yStyle.text : 'text-espresso'} focus:outline-none">
+                            </div>
                         `;
                     } else {
                         const gradeVal = savedGrades[sub.id] !== undefined ? savedGrades[sub.id] : '';
@@ -679,14 +693,14 @@
                             <div class="flex items-center gap-1.5">
                                 <label class="flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1.5 rounded-lg bg-white border border-sandstone hover:border-aegean transition-colors">
                                     <input type="checkbox" ${marked ? 'checked' : ''} onchange="toggleMarked('${sub.id}', this.checked)"
-                                           class="appearance-none w-4 h-4 rounded bg-ivory border border-taupe/40 checked:bg-olive checked:border-olive relative cursor-pointer transition-colors flex items-center justify-center after:content-['✓'] after:text-[11px] after:font-bold after:text-white after:hidden checked:after:block">
+                                        class="appearance-none w-4 h-4 rounded bg-ivory border border-taupe/40 checked:bg-olive checked:border-olive relative cursor-pointer transition-colors flex items-center justify-center after:content-['✓'] after:text-[11px] after:font-bold after:text-white after:hidden checked:after:block">
                                     <span class="text-xs font-semibold ${marked ? 'text-olive' : 'text-taupe'}">Marcar</span>
                                 </label>
                                 <div class="flex items-center gap-1.5 bg-white border border-sandstone rounded-lg px-2.5 py-1">
                                     <span class="text-[10px] font-bold uppercase text-taupe">Nota</span>
                                     <input type="number" min="1" max="10" step="0.5" placeholder="—" value="${gradeVal}"
-                                           onchange="updateGrade('${sub.id}', this.value)"
-                                           class="w-8 bg-transparent text-center text-sm font-bold ${passed ? yStyle.text : 'text-espresso'} focus:outline-none">
+                                        onchange="updateGrade('${sub.id}', this.value)"
+                                        class="w-8 bg-transparent text-center text-sm font-bold ${passed ? yStyle.text : 'text-espresso'} focus:outline-none">
                                 </div>
                             </div>
                         `;
